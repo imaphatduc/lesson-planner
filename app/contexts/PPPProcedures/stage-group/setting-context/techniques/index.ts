@@ -1,4 +1,4 @@
-import { introduction } from "./introduction";
+import { exposition } from "./exposition";
 import { pictures } from "./pictures";
 
-export { introduction, pictures };
+export { exposition, pictures };

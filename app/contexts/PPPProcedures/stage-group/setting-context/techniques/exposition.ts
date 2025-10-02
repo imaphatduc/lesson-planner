@@ -1,6 +1,6 @@
 import { capitalizeFirst, joinWithAnd } from "~/features/utils";
 
-export const introduction = (characters: string[], description: string) => {
+export const exposition = (characters: string[], description: string) => {
   return {
     script: `Here, our class will be introduced to ${joinWithAnd(
       characters
