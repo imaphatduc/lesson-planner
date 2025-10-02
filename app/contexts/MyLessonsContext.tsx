@@ -8,6 +8,8 @@ import {
 import { useLocalStorage } from "usehooks-ts";
 import { useLiveQuery } from "dexie-react-hooks";
 import { db } from "~/db";
+import { pictures } from "./PPPProcedures/stage-group/setting-context/techniques";
+import { useState } from "react";
 
 interface MyLessons {
   darkMode: boolean;
@@ -29,6 +31,7 @@ export const MyLessonsContext = createContext<MyLessons>({
 
 export const MyLessonsProvider = ({ children }: PropsWithChildren) => {
   const [darkMode, setDarkMode] = useLocalStorage("dark-mode", false);
+  const [mounted, setMounted] = useState(false);
 
   // const [ls] = useLocalStorage<Lesson[]>("my-lessons", []);
   // useEffect(() => {
@@ -42,6 +45,10 @@ export const MyLessonsProvider = ({ children }: PropsWithChildren) => {
   // }, []);
 
   const myLessons = useLiveQuery(() => db.myLessons.toArray()) ?? [];
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     if (darkMode) {
@@ -72,6 +79,11 @@ export const MyLessonsProvider = ({ children }: PropsWithChildren) => {
 
     return lesson;
   };
+
+  if (!mounted) {
+    // Prevent hydration mismatch by not rendering children until after mount
+    return null;
+  }
 
   return (
     <MyLessonsContext.Provider

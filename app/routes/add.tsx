@@ -2,7 +2,7 @@ import { PanelWrapper } from "~/features/panel";
 import { PanelGroup, PanelResizeHandle } from "react-resizable-panels";
 import { LessonUploader } from "~/features/lesson-uploader";
 import { AddLesson } from "~/features/add-lesson";
-import { use, useState, type FormEvent } from "react";
+import { use, useState, type FormEvent, useEffect } from "react";
 import type { Lesson } from "~/contexts";
 import { MyLessonsContext } from "~/contexts/MyLessonsContext";
 import { Form, useNavigate } from "react-router";
@@ -11,6 +11,8 @@ import { useLocalStorage } from "usehooks-ts";
 
 export default function Add() {
   const { addLesson } = use(MyLessonsContext);
+
+  const [mounted, setMounted] = useState(false);
 
   const [pendingLesson, setPendingLesson] = useLocalStorage<Lesson>(
     "pending-lesson",
@@ -41,6 +43,10 @@ export default function Add() {
     }
   );
 
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   const navigate = useNavigate();
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
@@ -48,6 +54,11 @@ export default function Add() {
     addLesson(pendingLesson);
     navigate(`/planning/${pendingLesson.id}`);
   };
+
+  if (!mounted) {
+    // Prevent hydration mismatch by not rendering until after mount
+    return null;
+  }
 
   return (
     <Form onSubmit={handleSubmit}>
