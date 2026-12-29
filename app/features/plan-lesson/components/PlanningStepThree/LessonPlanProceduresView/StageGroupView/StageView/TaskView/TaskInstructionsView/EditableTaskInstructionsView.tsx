@@ -4,7 +4,7 @@ import { use, useState } from "react";
 
 import { LessonContext } from "~/contexts";
 
-import TaskInstructionsTextarea from "./TaskInstructionsTextarea";
+import TaskInstructionsTextArea from "./TaskInstructionsTextArea";
 import OpenTaskInstructionsEditingViewButton from "./OpenTaskInstructionsEditingViewButton";
 
 interface Props {
@@ -41,7 +41,7 @@ const EditableTaskInstructionsView = ({
       <div className="mt-2"></div>
 
       {isEditingTaskInstructions && (
-        <TaskInstructionsTextarea
+        <TaskInstructionsTextArea
           taskId={taskId}
           taskInstructions={taskInstructions}
           closeTaskInstructionsEditingView={() =>

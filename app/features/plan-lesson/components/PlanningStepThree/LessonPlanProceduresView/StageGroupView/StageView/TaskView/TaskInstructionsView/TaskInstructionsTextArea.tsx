@@ -13,7 +13,7 @@ interface Props {
   closeTaskInstructionsEditingView: () => void;
 }
 
-const TaskInstructionsTextarea = ({
+const TaskInstructionsTextArea = ({
   taskId,
   taskInstructions,
   closeTaskInstructionsEditingView,
@@ -44,4 +44,4 @@ const TaskInstructionsTextarea = ({
   );
 };
 
-export default TaskInstructionsTextarea;
+export default TaskInstructionsTextArea;
