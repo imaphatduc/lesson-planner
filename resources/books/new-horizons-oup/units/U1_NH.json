@@ -1,0 +1,87 @@
+{
+  "unit": 1,
+  "name": "Where's Clare?",
+  "exercises": [
+    {
+      "number": 1,
+      "skills": "listening",
+      "subskills": "listening for gist",
+      "context": "Steve Chang is at Emily Watson's house. He's in London for the International Young Journalist Competition.",
+      "instructions": "Listen and read.",
+      "dialogues": [
+        {
+          "transcript": [
+            {
+              "sayer": "Steve",
+              "saying": "Hello. Are Mr and Mrs Watson at home?"
+            },
+            {
+              "sayer": "Emily",
+              "saying": "Yes, they are. What's your name?"
+            },
+            {
+              "sayer": "Steve",
+              "saying": "My name's Steve Chang. Are you Emily?"
+            },
+            {
+              "sayer": "Emily",
+              "saying": "Yes, I am. Hi, Steve."
+            },
+            {
+              "sayer": "Steve",
+              "saying": "Hi!"
+            },
+            {
+              "sayer": "Emily",
+              "saying": "Hey, Katie. Where's Clare?"
+            },
+            {
+              "sayer": "Katie",
+              "saying": "Er... she isn't in the living room. Maybe she's in the kitchen."
+            },
+            {
+              "sayer": "Emily",
+              "saying": "Clare! Where are you? Are you in the kitchen?"
+            },
+            {
+              "sayer": "Mrs Watson",
+              "saying": "No, I'm not. I'm in the garden with Ziggy. Why?"
+            },
+            {
+              "sayer": "Emily",
+              "saying": "Steve's here!"
+            }
+          ]
+        },
+        {
+          "transcript": [
+            {
+              "sayer": "Mrs Watson",
+              "saying": "Pleased to meet you, Steve!"
+            },
+            {
+              "sayer": "Steve",
+              "saying": "Nice to meet you, too, Mrs Watson."
+            },
+            {
+              "sayer": "Mrs Watson",
+              "saying": "Aargh! What's all this rubbish?"
+            },
+            {
+              "sayer": "Steve",
+              "saying": "Sorry! It's my luggage."
+            },
+            {
+              "sayer": "Mrs Watson",
+              "saying": "Yes, um... Dave. This is Steve. Steve, this is my husband, Dave."
+            },
+            {
+              "sayer": "Mr Watson",
+              "saying": "Oh! Hi, Steve."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

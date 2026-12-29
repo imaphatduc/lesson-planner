@@ -1,6 +1,8 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant dark (
+  &:where(.dark, .dark *):not(:where(.preview-light, .preview-light *))
+);
 
 @theme {
   --font-sans: "Inter", "Cambria", ui-sans-serif, system-ui, sans-serif,

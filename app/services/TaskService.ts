@@ -1,0 +1,702 @@
+import type { LessonService } from "./LessonService";
+
+import type { StageGroupMetadataService } from "./StageGroupMetadataService";
+
+import type { StageMetadataService } from "./StageMetadataService";
+
+import type {
+  Lesson,
+  LessonMetadataMap,
+  StageGroupMetadataMap,
+  StageMetadataMap,
+  TaskProcedure,
+  TaskStage,
+  TaskStageGroup,
+} from "~/models";
+import { Task } from "~/models";
+
+export class TaskService<
+  ILessonMetadata extends LessonMetadataMap,
+  IStageGroupMetadataMap extends StageGroupMetadataMap,
+  IStageMetadataMap extends StageMetadataMap<IStageGroupMetadataMap>
+> {
+  private lessonService: LessonService<
+    ILessonMetadata,
+    IStageGroupMetadataMap,
+    IStageMetadataMap
+  >;
+
+  constructor(
+    lessonService: LessonService<
+      ILessonMetadata,
+      IStageGroupMetadataMap,
+      IStageMetadataMap
+    >
+  ) {
+    this.lessonService = lessonService;
+  }
+
+  //
+  // (R)ETRIEVE
+  //
+
+  pickAllTasksInStageGroup(
+    lesson: Lesson<ILessonMetadata, IStageGroupMetadataMap, IStageMetadataMap>,
+    targetLanguageItemId: number,
+
+    stageGroupMetadataMap: IStageGroupMetadataMap,
+    stageGroupMetadataService: StageGroupMetadataService<
+      IStageGroupMetadataMap,
+      IStageMetadataMap
+    >,
+    stageMetadataMap: IStageMetadataMap,
+
+    stageMetadataService: StageMetadataService<
+      IStageGroupMetadataMap,
+      IStageMetadataMap
+    >,
+
+    stageGroupName: keyof IStageGroupMetadataMap
+  ) {
+    const { currentStep, tasks } = lesson;
+
+    if (currentStep >= 2) {
+      const filteredTasks = tasks.filter((task) =>
+        task.stages.some((stage) => {
+          const stageMetadata = stageMetadataService.pickStageMetadataByName(
+            stageMetadataMap,
+            stage.name
+          );
+
+          if (!stageMetadata) return;
+
+          return (
+            stage.targetLanguageItemId === targetLanguageItemId &&
+            stageMetadata.groupName === stageGroupName
+          );
+        })
+      );
+
+      return filteredTasks;
+    }
+
+    const filteredTasks = tasks.filter((task) =>
+      task.stageGroups.some((group) => {
+        const stageGroupMetadata =
+          stageGroupMetadataService.pickStageGroupMetadataByName(
+            stageGroupMetadataMap,
+            group.name
+          );
+
+        if (!stageGroupMetadata) return;
+
+        const isForTheTargetLanguageItem =
+          stageGroupMetadata.part === "while"
+            ? group.targetLanguageItemId === targetLanguageItemId
+            : true;
+
+        return isForTheTargetLanguageItem && group.name === stageGroupName;
+      })
+    );
+
+    return filteredTasks;
+  }
+
+  pickAllTasksSuitableForStageGroup(
+    lesson: Lesson<ILessonMetadata, IStageGroupMetadataMap, IStageMetadataMap>,
+    targetLanguageItemId: number
+  ) {
+    const { tasks } = lesson;
+
+    const suitableTasks = tasks.filter((task) =>
+      this.__isTargetLanguageItemSuitableForTask(task, targetLanguageItemId)
+    );
+
+    return suitableTasks;
+  }
+
+  pickAllTasksInStage(
+    lesson: Lesson<ILessonMetadata, IStageGroupMetadataMap, IStageMetadataMap>,
+    targetLanguageItemId: number,
+
+    stageName: keyof IStageMetadataMap
+  ) {
+    const { tasks } = lesson;
+
+    return tasks.filter((task) =>
+      this.__isTaskInStageStrict(task, targetLanguageItemId, stageName)
+    );
+  }
+
+  //
+  // (U)PDATE
+  //
+
+  async updateTask(
+    lessonId: string,
+    taskId: number,
+    payload: Partial<Task<IStageGroupMetadataMap, IStageMetadataMap>>
+  ) {
+    const lesson = await this.lessonService.getLessonById(lessonId);
+    if (!lesson) return;
+
+    const updatedLesson = await this.lessonService.updateLesson(lessonId, {
+      tasks: lesson.tasks.map((task) => {
+        if (task.id === taskId) {
+          return {
+            ...task,
+            ...payload,
+          };
+        }
+
+        return task;
+      }),
+    });
+
+    return updatedLesson;
+  }
+
+  async updateTaskInstructions(
+    lessonId: string,
+    taskId: number,
+    instructions: string
+  ) {
+    return await this.updateTask(lessonId, taskId, {
+      instructions,
+    });
+  }
+
+  async updateStageTiming(
+    lessonId: string,
+    taskId: number,
+    stageName: keyof IStageMetadataMap,
+    timing: number
+  ) {
+    return await this.__updateStage(lessonId, taskId, stageName, { timing });
+  }
+
+  async moveTaskIntoStageGroup(
+    lessonId: string,
+    targetLanguageItemId: number,
+    taskId: number,
+    stageGroupName: keyof IStageGroupMetadataMap
+  ) {
+    const task = await this.getTaskById(lessonId, taskId);
+    if (!task) return;
+
+    if (!this.__isTargetLanguageItemSuitableForTask(task, targetLanguageItemId))
+      return;
+
+    if (this.__isTaskInStageGroup(task, targetLanguageItemId, stageGroupName))
+      return;
+
+    return await this.__addStageGroup(lessonId, taskId, {
+      name: stageGroupName,
+      targetLanguageItemId,
+    });
+  }
+
+  async moveTaskIntoStage(
+    lessonId: string,
+    targetLanguageItemId: number,
+    taskId: number,
+
+    stageGroupMetadataMap: IStageGroupMetadataMap,
+
+    stageMetadataMap: IStageMetadataMap,
+    stageMetadataService: StageMetadataService<
+      IStageGroupMetadataMap,
+      IStageMetadataMap
+    >,
+    stageName: keyof IStageMetadataMap
+  ) {
+    const task = await this.getTaskById(lessonId, taskId);
+    if (!task) return;
+
+    const stageMetadata = stageMetadataService.pickStageMetadataByName(
+      stageMetadataMap,
+      stageName
+    );
+    if (!stageMetadata) return;
+
+    const stageGroupMetadata = stageMetadataService.pickStageGroupMetadata(
+      stageGroupMetadataMap,
+      stageMetadata
+    );
+    if (!stageGroupMetadata) return;
+
+    if (stageGroupMetadata.part === "while") {
+      if (this.__isTaskInStageStrict(task, targetLanguageItemId, stageName)) {
+        return;
+      }
+
+      return await this.__addStage(lessonId, taskId, {
+        name: stageName,
+        targetLanguageItemId,
+        timing: 0,
+        procedures: [],
+      });
+    }
+
+    if (this.__isTaskInStage(task, stageName)) return;
+
+    return await this.__addStage(lessonId, taskId, {
+      name: stageName,
+      targetLanguageItemId,
+      timing: 0,
+      procedures: [],
+    });
+  }
+
+  async moveTaskOutOfStageGroup(
+    lessonId: string,
+    targetLanguageItemId: number,
+    taskId: number,
+    stageGroupName: keyof IStageGroupMetadataMap
+  ) {
+    return await this.__filterStageGroups(
+      lessonId,
+      taskId,
+      (stageGroup) =>
+        !this.__stageGroupConditionsStrict(
+          targetLanguageItemId,
+          stageGroupName
+        )(stageGroup)
+    );
+  }
+
+  async moveTaskOutOfStage(
+    lessonId: string,
+    targetLanguageItemId: number,
+    taskId: number,
+
+    stageGroupMetadataMap: IStageGroupMetadataMap,
+
+    stageMetadataMap: IStageMetadataMap,
+    stageMetadataService: StageMetadataService<
+      IStageGroupMetadataMap,
+      IStageMetadataMap
+    >,
+    stageName: keyof IStageMetadataMap
+  ) {
+    const stageMetadata = stageMetadataService.pickStageMetadataByName(
+      stageMetadataMap,
+      stageName
+    );
+    if (!stageMetadata) return;
+
+    const stageGroupMetadata = stageMetadataService.pickStageGroupMetadata(
+      stageGroupMetadataMap,
+      stageMetadata
+    );
+    if (!stageGroupMetadata) return;
+
+    if (stageGroupMetadata.part === "while") {
+      return await this.__filterStages(
+        lessonId,
+        taskId,
+        (stage) => !this.__stageConditions(stageName)(stage)
+      );
+    }
+
+    return await this.__filterStages(
+      lessonId,
+      taskId,
+      (stage) =>
+        !this.__stageConditionsStrict(targetLanguageItemId, stageName)(stage)
+    );
+  }
+
+  async addStageProcedure(
+    lessonId: string,
+    taskId: number,
+    stageName: keyof IStageMetadataMap,
+    payload: TaskProcedure
+  ) {
+    const stage = await this.getStageByName(lessonId, taskId, stageName);
+    if (!stage) return;
+
+    const id = stage.procedures.reduce((max, p) => Math.max(p.id, max), 0) + 1;
+
+    return await this.__updateStage(lessonId, taskId, stageName, {
+      procedures: [
+        ...stage.procedures,
+        {
+          ...payload,
+          id,
+        },
+      ],
+    });
+  }
+
+  async addStageProcedureInPlace(
+    lessonId: string,
+    taskId: number,
+    stageName: keyof IStageMetadataMap,
+    procedureId: number,
+    payload: TaskProcedure
+  ) {
+    const stage = await this.getStageByName(lessonId, taskId, stageName);
+    if (!stage) return;
+
+    let index = stage.procedures.findIndex((p) => p.id === procedureId);
+
+    if (index === -1) {
+      return stage;
+    }
+
+    return await this.__updateStage(lessonId, taskId, stageName, {
+      procedures: [
+        ...stage.procedures.slice(0, index),
+
+        {
+          ...payload,
+          id: procedureId,
+        },
+
+        ...stage.procedures.slice(index).map((procedure) => ({
+          ...procedure,
+          id: procedure.id + 1,
+        })),
+      ],
+    });
+  }
+
+  async editStageProcedure(
+    lessonId: string,
+    taskId: number,
+    stageName: keyof IStageMetadataMap,
+    procedureId: number,
+    payload: Partial<TaskProcedure>
+  ) {
+    const procedure = await this.getProcedureById(
+      lessonId,
+      taskId,
+      stageName,
+      procedureId
+    );
+    if (!procedure) return;
+
+    return await this.__updateStageProcedure(
+      lessonId,
+      taskId,
+      stageName,
+      procedureId,
+      {
+        ...procedure,
+
+        ...(payload.activities && payload.activities.length > 0
+          ? { activities: payload.activities }
+          : {}),
+
+        ...(payload.content && payload.content.length > 0
+          ? { content: payload.content }
+          : {}),
+      }
+    );
+  }
+
+  async moveStageProcedure(
+    lessonId: string,
+    pendingProcedure: {
+      taskId: number;
+      stageName: keyof IStageMetadataMap;
+      procedure: TaskProcedure;
+    },
+    targetProcedureSlot: {
+      taskId: number;
+      stageName: keyof IStageMetadataMap;
+      procedureId?: number;
+    }
+  ) {
+    if (
+      pendingProcedure.stageName === targetProcedureSlot.stageName &&
+      pendingProcedure.taskId === targetProcedureSlot.taskId &&
+      pendingProcedure.procedure.id === targetProcedureSlot.procedureId
+    ) {
+      return;
+    }
+
+    const targetStage = await this.getStageByName(
+      lessonId,
+      targetProcedureSlot.taskId,
+      targetProcedureSlot.stageName
+    );
+    if (!targetStage) return;
+
+    await this.removeStageProcedure(
+      lessonId,
+      pendingProcedure.taskId,
+      pendingProcedure.stageName,
+      pendingProcedure.procedure.id
+    );
+
+    let index = targetStage.procedures.findIndex(
+      (p) => p.id === targetProcedureSlot.procedureId
+    );
+
+    if (index === -1) {
+      index =
+        targetStage.procedures.reduce((max, p) => Math.max(p.id, max), 0) + 1;
+    }
+
+    return await this.__updateStage(
+      lessonId,
+      targetProcedureSlot.taskId,
+      targetProcedureSlot.stageName,
+      {
+        procedures: [
+          ...targetStage.procedures.slice(0, index),
+
+          {
+            ...pendingProcedure.procedure,
+            id: index,
+          },
+
+          ...targetStage.procedures.slice(index).map((p) => ({
+            ...p,
+            id: p.id + 1,
+          })),
+        ],
+      }
+    );
+  }
+
+  //
+  // (D)ELETE
+  //
+
+  async removeStageProcedure(
+    lessonId: string,
+    taskId: number,
+    stageName: keyof IStageMetadataMap,
+    procedureId: number
+  ) {
+    const stage = await this.getStageByName(lessonId, taskId, stageName);
+    if (!stage) return;
+
+    return await this.__updateStage(lessonId, taskId, stageName, {
+      procedures: stage.procedures.filter(
+        (procedure) => procedure.id !== procedureId
+      ),
+    });
+  }
+
+  //
+  // UTILS
+  //
+
+  private __isTaskInStageGroup(
+    task: Task<IStageGroupMetadataMap, IStageMetadataMap>,
+    targetLanguageItemId: number,
+    stageGroupName: keyof IStageGroupMetadataMap
+  ) {
+    return task.stageGroups.some(
+      this.__stageGroupConditionsStrict(targetLanguageItemId, stageGroupName)
+    );
+  }
+
+  private __isTaskInStageStrict(
+    task: Task<IStageGroupMetadataMap, IStageMetadataMap>,
+    targetLanguageItemId: number,
+    stageName: keyof IStageMetadataMap
+  ) {
+    return task.stages.some(
+      this.__stageConditionsStrict(targetLanguageItemId, stageName)
+    );
+  }
+
+  private __isTaskInStage(
+    task: Task<IStageGroupMetadataMap, IStageMetadataMap>,
+    stageName: keyof IStageMetadataMap
+  ) {
+    return task.stages.some(this.__stageConditions(stageName));
+  }
+
+  private __isTargetLanguageItemSuitableForTask(
+    task: Task<IStageGroupMetadataMap, IStageMetadataMap>,
+    targetLanguageItemId: number
+  ) {
+    return (
+      task.stageGroups.length === 0 ||
+      task.stageGroups.some(
+        (group) => group.targetLanguageItemId === targetLanguageItemId
+      )
+    );
+  }
+
+  private async __addStageGroup(
+    lessonId: string,
+    taskId: number,
+    payload: TaskStageGroup<IStageGroupMetadataMap>
+  ) {
+    const task = await this.getTaskById(lessonId, taskId);
+    if (!task) return;
+
+    return await this.updateTask(lessonId, taskId, {
+      stageGroups: [...task.stageGroups, payload],
+    });
+  }
+
+  private async __addStage(
+    lessonId: string,
+    taskId: number,
+    payload: TaskStage<IStageGroupMetadataMap, IStageMetadataMap>
+  ) {
+    const task = await this.getTaskById(lessonId, taskId);
+    if (!task) return;
+
+    return await this.updateTask(lessonId, taskId, {
+      stages: [...task.stages, payload],
+    });
+  }
+
+  async getTaskById(lessonId: string, taskId: number) {
+    const lesson = await this.lessonService.getLessonById(lessonId);
+    if (!lesson) return;
+
+    const tasks = lesson.tasks;
+    const task = tasks.find((task) => task.id === taskId);
+    if (!task) {
+      alert(`There is no task #${taskId}`);
+      return;
+    }
+    return task;
+  }
+
+  async getStageByName(
+    lessonId: string,
+    taskId: number,
+    stageName: keyof IStageMetadataMap
+  ) {
+    const task = await this.getTaskById(lessonId, taskId);
+    if (!task) return;
+
+    const stage = task.stages.find((stage) => stage.name === stageName);
+    if (!stage) {
+      alert(`There is no stage #${stageName.toString()}`);
+      return;
+    }
+    return stage;
+  }
+
+  async getProcedureById(
+    lessonId: string,
+    taskId: number,
+    stageName: keyof IStageMetadataMap,
+    procedureId: number
+  ) {
+    const stage = await this.getStageByName(lessonId, taskId, stageName);
+    if (!stage) return;
+
+    const procedure = stage.procedures.find(
+      (procedure) => procedure.id === procedureId
+    );
+    if (!procedure) {
+      alert(`There is no procedure #${procedureId}`);
+      return;
+    }
+    return procedure;
+  }
+
+  private async __filterStageGroups(
+    lessonId: string,
+    taskId: number,
+    conditions: (stageGroup: TaskStageGroup<IStageGroupMetadataMap>) => boolean
+  ) {
+    const task = await this.getTaskById(lessonId, taskId);
+    if (!task) return;
+
+    return await this.updateTask(lessonId, taskId, {
+      stageGroups: task.stageGroups.filter(conditions),
+    });
+  }
+
+  private async __filterStages(
+    lessonId: string,
+    taskId: number,
+    conditions: (
+      stage: TaskStage<IStageGroupMetadataMap, IStageMetadataMap>
+    ) => boolean
+  ) {
+    const task = await this.getTaskById(lessonId, taskId);
+    if (!task) return;
+
+    return await this.updateTask(lessonId, taskId, {
+      stages: task.stages.filter(conditions),
+    });
+  }
+
+  private async __updateStage(
+    lessonId: string,
+    taskId: number,
+    stageName: keyof IStageMetadataMap,
+    payload: Partial<TaskStage<IStageGroupMetadataMap, IStageMetadataMap>>
+  ) {
+    const task = await this.getTaskById(lessonId, taskId);
+    if (!task) return;
+
+    await this.updateTask(lessonId, taskId, {
+      stages: task.stages.map((stage) => {
+        if (stage.name === stageName) {
+          return {
+            ...stage,
+            ...payload,
+          };
+        }
+
+        return stage;
+      }),
+    });
+  }
+
+  private async __updateStageProcedure(
+    lessonId: string,
+    taskId: number,
+    stageName: keyof IStageMetadataMap,
+    procedureId: number,
+    payload: Partial<TaskProcedure>
+  ) {
+    const stage = await this.getStageByName(lessonId, taskId, stageName);
+    if (!stage) return;
+
+    return await this.__updateStage(lessonId, taskId, stageName, {
+      procedures: stage.procedures.map((procedure) => {
+        if (procedure.id === procedureId) {
+          return {
+            ...procedure,
+            ...payload,
+          };
+        }
+
+        return procedure;
+      }),
+    });
+  }
+
+  //
+  // CONDITION UTILS
+  //
+  private __stageGroupConditionsStrict(
+    targetLanguageItemId: number,
+    stageGroupName: keyof IStageGroupMetadataMap
+  ) {
+    return (stageGroup: TaskStageGroup<IStageGroupMetadataMap>) =>
+      stageGroup.targetLanguageItemId === targetLanguageItemId &&
+      stageGroup.name === stageGroupName;
+  }
+
+  private __stageConditionsStrict(
+    targetLanguageItemId: number,
+    stageName: keyof IStageMetadataMap
+  ) {
+    return (stage: TaskStage<IStageGroupMetadataMap, IStageMetadataMap>) =>
+      stage.targetLanguageItemId === targetLanguageItemId &&
+      stage.name === stageName;
+  }
+
+  private __stageConditions(stageName: keyof IStageMetadataMap) {
+    return (stage: TaskStage<IStageGroupMetadataMap, IStageMetadataMap>) =>
+      stage.name === stageName;
+  }
+}

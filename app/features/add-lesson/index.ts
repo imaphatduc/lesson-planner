@@ -1,3 +1,3 @@
-import AddLesson from "./AddLesson";
+import { AddLessonForm } from "./components";
 
-export { AddLesson };
+export { AddLessonForm };

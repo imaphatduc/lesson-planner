@@ -1,21 +1,4 @@
-import { LessonContext, LessonProvider } from "./LessonContext/LessonContext";
-import { usePPPProcedures } from "./usePPPProcedures";
-import {
-  lessonReference,
-  type Lesson,
-  type LessonField,
-  type LessonCode,
-} from "./Lesson.type";
-import type { Task, TaskProcedure } from "./Task.type";
+import { MyLessonContext, MyLessonProvider } from "./MyLessonContext";
+import { LessonContext, LessonProvider } from "./LessonContext";
 
-export {
-  LessonContext,
-  LessonProvider,
-  usePPPProcedures,
-  lessonReference,
-  type Lesson,
-  type LessonField,
-  type LessonCode,
-  type Task,
-  type TaskProcedure,
-};
+export { MyLessonContext, MyLessonProvider, LessonContext, LessonProvider };

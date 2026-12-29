@@ -1,29 +1,40 @@
-import { PanelWrapper } from "~/features/panel";
-import { PanelGroup, PanelResizeHandle } from "react-resizable-panels";
-import { LessonProvider } from "~/contexts";
-import { StepDisplay } from "~/features/step-display";
-import { BookPanel } from "~/features/book-panel";
+import { use } from "react";
 import { useParams } from "react-router";
 
-export default function Planning() {
+//
+
+import { LessonProvider, MyLessonContext } from "~/contexts";
+
+import {
+  HorizontalPanelGroupWrapper,
+  PanelWrapper,
+} from "~/adapters/components";
+
+import { PlanningStepView } from "~/features/plan-lesson";
+
+import { BookView } from "~/features/display-book";
+
+export default function PlanningPage() {
   const { lessonId } = useParams();
+
+  const { lessonRepository, lessonService } = use(MyLessonContext);
 
   return (
     lessonId && (
-      <LessonProvider currentLessonId={lessonId}>
-        <PanelGroup direction="horizontal">
+      <LessonProvider
+        lessonId={lessonId}
+        lessonRepository={lessonRepository}
+        lessonService={lessonService}
+      >
+        <HorizontalPanelGroupWrapper>
           <PanelWrapper type="book">
-            <BookPanel />
+            <BookView />
           </PanelWrapper>
-
-          <PanelResizeHandle className="flex items-center">
-            <div className="w-1 h-20 bg-neutral-400 rounded-full"></div>
-          </PanelResizeHandle>
 
           <PanelWrapper type="practice">
-            <StepDisplay />
+            <PlanningStepView />
           </PanelWrapper>
-        </PanelGroup>
+        </HorizontalPanelGroupWrapper>
       </LessonProvider>
     )
   );

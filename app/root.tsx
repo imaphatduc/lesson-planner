@@ -8,9 +8,13 @@ import {
 } from "react-router";
 
 import type { Route } from "./+types/root";
-import { MyLessonsProvider } from "./contexts/MyLessonsContext";
+
+import { MyLessonProvider } from "./contexts";
+
+import { Navbar } from "./utils/components";
+
 import "./app.css";
-import { Navbar } from "./features/navbar";
+
 import { Analytics } from "@vercel/analytics/react";
 
 export const links: Route.LinksFunction = () => [
@@ -43,10 +47,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Links />
       </head>
       <body>
-        <MyLessonsProvider>
+        <MyLessonProvider>
           <Navbar />
           <div className="h-screen">{children}</div>
-        </MyLessonsProvider>
+        </MyLessonProvider>
         <ScrollRestoration />
         <Scripts />
         <Analytics />
