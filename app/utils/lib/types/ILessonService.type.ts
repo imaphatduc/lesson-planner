@@ -1,13 +1,13 @@
 import type { LessonService } from "~/services";
 
 import type {
-  lessonMetadataMap,
-  stageGroupMetadataMap,
-  stageMetadataMap,
-} from "../data";
+  LessonMetadataMapInterface,
+  StageGroupMetadataMapInterface,
+  StageMetadataMapInterface,
+} from "~/models";
 
 export type ILessonService = LessonService<
-  typeof lessonMetadataMap,
-  typeof stageGroupMetadataMap,
-  typeof stageMetadataMap
+  LessonMetadataMapInterface,
+  StageGroupMetadataMapInterface,
+  StageMetadataMapInterface<StageGroupMetadataMapInterface>
 >;

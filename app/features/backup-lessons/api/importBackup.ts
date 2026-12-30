@@ -1,4 +1,5 @@
-import type { ILesson, ILessonMetadataMap } from "~/utils/lib";
+import type { ILesson } from "~/utils/lib";
+import type { BookMetadataMapInterface } from "~/models";
 
 interface ImportedData {
   myLessons: ILesson[];
@@ -7,10 +8,10 @@ interface ImportedData {
 export const importBackup = async (
   file: File,
 
-  lessonMetadataMap: ILessonMetadataMap,
+  bookMetadataMap: BookMetadataMapInterface,
 
   addManyLessonService: (
-    lessonMetadataMap: ILessonMetadataMap,
+    bookMetadataMap: BookMetadataMapInterface,
     payload: ILesson[]
   ) => Promise<void>
 ) => {
@@ -31,7 +32,7 @@ export const importBackup = async (
       }
 
       // Insert items into DB
-      await addManyLessonService(lessonMetadataMap, importedData.myLessons);
+      await addManyLessonService(bookMetadataMap, importedData.myLessons);
 
       alert("Lessons imported successfully!");
     } catch (error) {

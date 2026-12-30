@@ -12,7 +12,7 @@ export const pendingLessonDefault: ILesson = {
     ability: "",
     behavior: "",
   },
-  book: "Friends Global",
+  book: "FG",
   grade: 0,
   unit: 0,
   unitName: "",

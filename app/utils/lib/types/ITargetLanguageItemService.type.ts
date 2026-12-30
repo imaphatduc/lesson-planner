@@ -1,11 +1,13 @@
+import type {
+  LessonMetadataMapInterface,
+  StageGroupMetadataMapInterface,
+  StageMetadataMapInterface,
+} from "~/models";
+
 import type { TargetLanguageItemService } from "~/services";
 
-import type { lessonMetadataMap } from "../data/lessonMetadataMap";
-import type { stageGroupMetadataMap } from "../data/stageGroupMetadataMap";
-import type { stageMetadataMap } from "../data/stageMetadataMap";
-
 export type ITargetLanguageItemService = TargetLanguageItemService<
-  typeof lessonMetadataMap,
-  typeof stageGroupMetadataMap,
-  typeof stageMetadataMap
+  LessonMetadataMapInterface,
+  StageGroupMetadataMapInterface,
+  StageMetadataMapInterface<StageGroupMetadataMapInterface>
 >;

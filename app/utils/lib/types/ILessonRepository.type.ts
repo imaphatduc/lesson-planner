@@ -1,13 +1,13 @@
 import type { LessonRepository } from "~/adapters/repositories";
 
 import type {
-  lessonMetadataMap,
-  stageGroupMetadataMap,
-  stageMetadataMap,
-} from "../data";
+  LessonMetadataMapInterface,
+  StageGroupMetadataMapInterface,
+  StageMetadataMapInterface,
+} from "~/models";
 
 export type ILessonRepository = LessonRepository<
-  typeof lessonMetadataMap,
-  typeof stageGroupMetadataMap,
-  typeof stageMetadataMap
+  LessonMetadataMapInterface,
+  StageGroupMetadataMapInterface,
+  StageMetadataMapInterface<StageGroupMetadataMapInterface>
 >;

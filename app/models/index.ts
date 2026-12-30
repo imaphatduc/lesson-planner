@@ -16,6 +16,11 @@ import type {
   LessonMetadataMapInterface,
   LessonObjectives,
 } from "./Lesson";
+import type {
+  BookMetadataInterface,
+  BookMetadataMapInterface,
+  BookCode,
+} from "./Book";
 
 export type {
   StageGroupMetadataInterface,
@@ -31,10 +36,15 @@ export type {
   LessonMetadataInterface,
   LessonMetadataMapInterface,
   LessonObjectives,
+  //
+  BookMetadataInterface,
+  BookMetadataMapInterface,
+  BookCode,
 };
 
+import { bookMetadataMap } from "./Book";
 import { Lesson } from "./Lesson";
 import { TargetLanguageItem } from "./TargetLanguageItem";
 import { Task } from "./Task";
 
-export { Lesson, TargetLanguageItem, Task };
+export { bookMetadataMap, Lesson, TargetLanguageItem, Task };

@@ -6,6 +6,7 @@ import type {
   LessonMetadataMapInterface,
   Lesson,
   LessonObjectives,
+  BookMetadataMapInterface,
 } from "~/models";
 
 import { v4 as uuid } from "uuid";
@@ -36,7 +37,7 @@ export class LessonService<
   //
 
   async addManyLesson(
-    lessonMetadataMap: ILessonMetadataMapInterface,
+    bookMetadataMap: BookMetadataMapInterface,
     payload: Lesson<
       ILessonMetadataMapInterface,
       IStageGroupMetadataMapInterface,
@@ -49,9 +50,9 @@ export class LessonService<
 
     const savedLessons = payload.map((savedLesson) => {
       if (existingIds.has(savedLesson.id)) {
-        const sameLessonsLabels = lessons.filter((lesson) =>
-          this.__areSameLessons(lessonMetadataMap, lesson, savedLesson)
-        );
+        const sameLessonsLabels = lessons.filter((lesson) => {
+          return this.__areSameLessons(bookMetadataMap, lesson, savedLesson);
+        });
 
         return {
           ...savedLesson,
@@ -67,7 +68,7 @@ export class LessonService<
   }
 
   async addLesson(
-    lessonMetadataMap: ILessonMetadataMapInterface,
+    bookMetadataMap: BookMetadataMapInterface,
     payload: Lesson<
       ILessonMetadataMapInterface,
       IStageGroupMetadataMapInterface,
@@ -77,7 +78,7 @@ export class LessonService<
     const lessons = await this.lessonRepository.getAll();
 
     const sameLessons = lessons.filter((lesson) =>
-      this.__areSameLessons(lessonMetadataMap, lesson, payload)
+      this.__areSameLessons(bookMetadataMap, lesson, payload)
     );
 
     await this.lessonRepository.add({
@@ -99,13 +100,14 @@ export class LessonService<
   }
 
   getLessonLabel(
-    lessonMetadataMap: ILessonMetadataMapInterface,
+    bookMetadataMap: BookMetadataMapInterface,
     lesson: Lesson<
       ILessonMetadataMapInterface,
       IStageGroupMetadataMapInterface,
       IStageMetadataMapInterface
     >
   ) {
+    const lessonMetadataMap = bookMetadataMap[lesson.book].lessonMetadataMap;
     const lessonMetadata = lessonMetadataMap[lesson.code];
 
     return `${lesson.grade}-${lesson.book}-${lesson.unit}-${lesson.code}-${lessonMetadata.field}`;
@@ -163,7 +165,7 @@ export class LessonService<
   //
 
   private __areSameLessons(
-    lessonMetadataMap: ILessonMetadataMapInterface,
+    bookMetadataMap: BookMetadataMapInterface,
     lessonA: Lesson<
       ILessonMetadataMapInterface,
       IStageGroupMetadataMapInterface,
@@ -176,8 +178,8 @@ export class LessonService<
     >
   ) {
     return (
-      this.getLessonLabel(lessonMetadataMap, lessonA) ===
-      this.getLessonLabel(lessonMetadataMap, lessonB)
+      this.getLessonLabel(bookMetadataMap, lessonA) ===
+      this.getLessonLabel(bookMetadataMap, lessonB)
     );
   }
 }

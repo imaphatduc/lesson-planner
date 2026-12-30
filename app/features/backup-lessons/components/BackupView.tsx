@@ -4,7 +4,7 @@ import { MyLessonContext } from "~/contexts";
 
 import { backup, importBackup } from "../api";
 
-import { lessonMetadataMap } from "~/utils/lib";
+import { bookMetadataMap } from "~/models";
 import { FileUploader } from "~/utils/components";
 
 const BackupView = () => {
@@ -14,11 +14,8 @@ const BackupView = () => {
     const file = e.target.files?.[0];
 
     if (file) {
-      await importBackup(
-        file,
-        lessonMetadataMap,
-        (lessonMetadataMap, payload) =>
-          lessonService.addManyLesson(lessonMetadataMap, payload)
+      await importBackup(file, bookMetadataMap, (bookMetadataMap, payload) =>
+        lessonService.addManyLesson(bookMetadataMap, payload)
       );
     }
   };

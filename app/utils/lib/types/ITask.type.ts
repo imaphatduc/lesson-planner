@@ -1,6 +1,10 @@
-import type { stageGroupMetadataMap } from "../data/stageGroupMetadataMap";
-import type { stageMetadataMap } from "../data/stageMetadataMap";
+import type {
+  StageGroupMetadataMapInterface,
+  StageMetadataMapInterface,
+  Task,
+} from "~/models";
 
-import type { Task } from "~/models";
-
-export type ITask = Task<typeof stageGroupMetadataMap, typeof stageMetadataMap>;
+export type ITask = Task<
+  StageGroupMetadataMapInterface,
+  StageMetadataMapInterface<StageGroupMetadataMapInterface>
+>;

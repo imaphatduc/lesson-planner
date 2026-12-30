@@ -3,6 +3,7 @@ import { db } from "~/adapters/lib";
 import { LessonRepository } from "~/adapters/repositories";
 
 import {
+  BookMetadataService,
   LessonService,
   StageGroupMetadataService,
   StageMetadataService,
@@ -30,6 +31,7 @@ import type {
 interface MyLessonContextValue {
   darkMode: boolean;
   setDarkMode: (d: boolean) => void;
+  bookMetadataService: BookMetadataService;
   lessonRepository: ILessonRepository;
   lessonService: ILessonService;
   stageGroupMetadataService: IStageGroupMetadataService;
@@ -47,6 +49,8 @@ export const MyLessonContext = createContext<MyLessonContextValue>({
 export const MyLessonProvider = ({ children }: PropsWithChildren) => {
   const [darkMode, setDarkMode] = useLocalStorage("dark-mode", false);
   const [mounted, setMounted] = useState(false);
+
+  const bookMetadataService = new BookMetadataService();
 
   const lessonRepository: ILessonRepository = useMemo(
     () => new LessonRepository(db.MyLessons),
@@ -87,6 +91,7 @@ export const MyLessonProvider = ({ children }: PropsWithChildren) => {
       value={{
         darkMode,
         setDarkMode,
+        bookMetadataService,
         lessonRepository,
         lessonService,
         stageGroupMetadataService,

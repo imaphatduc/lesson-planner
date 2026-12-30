@@ -12,10 +12,10 @@ import {
   PanelWrapper,
 } from "~/adapters/components";
 
+import { bookMetadataMap } from "~/models";
 import { MyLessonContext } from "~/contexts";
 
 import type { ILesson } from "~/utils/lib";
-import { lessonMetadataMap } from "~/utils/lib";
 
 import { pendingLessonDefault } from "../lib";
 
@@ -48,7 +48,7 @@ function AddLessonForm() {
 
   const handleAddLessonFormSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    await lessonService.addLesson(lessonMetadataMap, pendingLesson);
+    await lessonService.addLesson(bookMetadataMap, pendingLesson);
     navigate(`/planning/${pendingLesson.id}`);
   };
 
@@ -69,7 +69,10 @@ function AddLessonForm() {
 
         <PanelWrapper type="practice">
           <div className="space-y-5">
-            <AddLessonView updatePendingLesson={updatePendingLesson} />
+            <AddLessonView
+              pendingLesson={pendingLesson}
+              updatePendingLesson={updatePendingLesson}
+            />
             <AddLessonFormSubmitButton />
           </div>
         </PanelWrapper>

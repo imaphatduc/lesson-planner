@@ -1,3 +1,3 @@
-import type { TaskProcedure } from "~/models";
+import type { TaskProcedureInterface } from "~/models";
 
-export type IProcedure = TaskProcedure;
+export type IProcedure = TaskProcedureInterface;

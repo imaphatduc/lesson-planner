@@ -12,7 +12,7 @@ import type {
   StageMetadataMapInterface,
 } from "~/models";
 import { Lesson, TargetLanguageItem, Task } from "~/models";
-import type { TaskStage, TaskStageGroup } from "~/models";
+import type { TaskStageInterface, TaskStageGroupInterface } from "~/models";
 
 import type { DatabaseTable } from "../lib";
 
@@ -141,8 +141,8 @@ export class LessonRepository<
       id: task.id,
       instructions: task.instructions,
       stageGroups:
-        task.stageGroups as TaskStageGroup<IStageGroupMetadataMapInterface>[],
-      stages: task.stages as TaskStage<
+        task.stageGroups as TaskStageGroupInterface<IStageGroupMetadataMapInterface>[],
+      stages: task.stages as TaskStageInterface<
         IStageGroupMetadataMapInterface,
         IStageMetadataMapInterface
       >[],

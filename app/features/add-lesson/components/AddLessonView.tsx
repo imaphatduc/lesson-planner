@@ -1,13 +1,25 @@
 import type { ILesson } from "~/utils/lib";
-import { lessonCodes, lessonMetadataMap } from "~/utils/lib";
+import { bookMetadataMap } from "~/models";
 
 import { Input, QuestionLayout, Selection } from "~/utils/components";
 
 interface Props {
+  pendingLesson: ILesson;
   updatePendingLesson: (payload: Partial<ILesson>) => void;
 }
 
-const AddLessonView = ({ updatePendingLesson }: Props) => {
+const AddLessonView = ({ pendingLesson, updatePendingLesson }: Props) => {
+  const bookCodes = Object.keys(bookMetadataMap) as Array<
+    keyof typeof bookMetadataMap
+  >;
+
+  const lessonMetadataMap =
+    bookMetadataMap[pendingLesson.book].lessonMetadataMap;
+
+  const lessonCodes = Object.keys(lessonMetadataMap) as Array<
+    keyof typeof lessonMetadataMap
+  >;
+
   return (
     <div className="space-y-5">
       <h2 className="text-red-400">Add a new lesson</h2>
@@ -19,20 +31,20 @@ const AddLessonView = ({ updatePendingLesson }: Props) => {
         />
       </QuestionLayout>
 
-      <QuestionLayout order={2} question="Language knowledge / skills">
-        <Selection
-          name="code"
-          sectionId="code"
-          options={lessonCodes}
-          setSelectedOption={(_, code: ILesson["code"]) =>
-            updatePendingLesson({ code })
-          }
-          display={(code: ILesson["code"]) =>
-            `${code} - ${lessonMetadataMap[code].field}`
-          }
-          required
-        />
-      </QuestionLayout>
+      {lessonCodes.length > 0 && (
+        <QuestionLayout order={2} question="Language knowledge / skills">
+          <Selection
+            name="code"
+            sectionId="code"
+            options={lessonCodes}
+            setSelectedOption={(_, code) => updatePendingLesson({ code })}
+            display={(code) =>
+              `${code} - ${lessonMetadataMap[code].field}`
+            }
+            required
+          />
+        </QuestionLayout>
+      )}
 
       <QuestionLayout order={3} question="How many tasks">
         <Input
@@ -71,12 +83,10 @@ const AddLessonView = ({ updatePendingLesson }: Props) => {
         <Selection
           name="book"
           sectionId="book"
-          options={["Friends Global"]}
-          selectedOption={"Friends Global"}
-          setSelectedOption={(_, book: ILesson["book"]) =>
-            updatePendingLesson({ book })
-          }
-          display={(book: ILesson["book"]) => book}
+          options={bookCodes}
+          selectedOption={bookCodes[0]}
+          setSelectedOption={(_, book) => updatePendingLesson({ book })}
+          display={(book) => book}
           required
         />
       </QuestionLayout>

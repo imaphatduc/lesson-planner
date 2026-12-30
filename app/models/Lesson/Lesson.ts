@@ -1,3 +1,4 @@
+import type { BookCode } from "../Book";
 import type { StageGroupMetadataMapInterface } from "../StageGroupMetadataInterface.type";
 import type { StageMetadataMapInterface } from "../StageMetadataInterface.type";
 
@@ -16,7 +17,10 @@ export class Lesson<
   no?: number;
   name: string;
   code: Extract<keyof ILessonMetadataMapInterface, string>;
-  book: string;
+  /**
+   * Book code
+   */
+  book: BookCode;
   grade: number;
   unit: number;
   unitName: string;
@@ -33,7 +37,7 @@ export class Lesson<
     name: string;
     code: Extract<keyof ILessonMetadataMapInterface, string>;
     objectives: LessonObjectives;
-    book: string;
+    book: BookCode;
     grade: number;
     unit: number;
     unitName: string;
