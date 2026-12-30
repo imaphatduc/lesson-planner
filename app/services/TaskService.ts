@@ -6,31 +6,31 @@ import type { StageMetadataService } from "./StageMetadataService";
 
 import type {
   Lesson,
-  LessonMetadataMap,
-  StageGroupMetadataMap,
-  StageMetadataMap,
-  TaskProcedure,
-  TaskStage,
-  TaskStageGroup,
+  LessonMetadataMapInterface,
+  StageGroupMetadataMapInterface,
+  StageMetadataMapInterface,
+  TaskProcedureInterface,
+  TaskStageInterface,
+  TaskStageGroupInterface,
 } from "~/models";
 import { Task } from "~/models";
 
 export class TaskService<
-  ILessonMetadata extends LessonMetadataMap,
-  IStageGroupMetadataMap extends StageGroupMetadataMap,
-  IStageMetadataMap extends StageMetadataMap<IStageGroupMetadataMap>
+  ILessonMetadataInterface extends LessonMetadataMapInterface,
+  IStageGroupMetadataMapInterface extends StageGroupMetadataMapInterface,
+  IStageMetadataMapInterface extends StageMetadataMapInterface<IStageGroupMetadataMapInterface>
 > {
   private lessonService: LessonService<
-    ILessonMetadata,
-    IStageGroupMetadataMap,
-    IStageMetadataMap
+    ILessonMetadataInterface,
+    IStageGroupMetadataMapInterface,
+    IStageMetadataMapInterface
   >;
 
   constructor(
     lessonService: LessonService<
-      ILessonMetadata,
-      IStageGroupMetadataMap,
-      IStageMetadataMap
+      ILessonMetadataInterface,
+      IStageGroupMetadataMapInterface,
+      IStageMetadataMapInterface
     >
   ) {
     this.lessonService = lessonService;
@@ -41,22 +41,26 @@ export class TaskService<
   //
 
   pickAllTasksInStageGroup(
-    lesson: Lesson<ILessonMetadata, IStageGroupMetadataMap, IStageMetadataMap>,
+    lesson: Lesson<
+      ILessonMetadataInterface,
+      IStageGroupMetadataMapInterface,
+      IStageMetadataMapInterface
+    >,
     targetLanguageItemId: number,
 
-    stageGroupMetadataMap: IStageGroupMetadataMap,
+    stageGroupMetadataMap: IStageGroupMetadataMapInterface,
     stageGroupMetadataService: StageGroupMetadataService<
-      IStageGroupMetadataMap,
-      IStageMetadataMap
+      IStageGroupMetadataMapInterface,
+      IStageMetadataMapInterface
     >,
-    stageMetadataMap: IStageMetadataMap,
+    stageMetadataMap: IStageMetadataMapInterface,
 
     stageMetadataService: StageMetadataService<
-      IStageGroupMetadataMap,
-      IStageMetadataMap
+      IStageGroupMetadataMapInterface,
+      IStageMetadataMapInterface
     >,
 
-    stageGroupName: keyof IStageGroupMetadataMap
+    stageGroupName: keyof IStageGroupMetadataMapInterface
   ) {
     const { currentStep, tasks } = lesson;
 
@@ -103,7 +107,11 @@ export class TaskService<
   }
 
   pickAllTasksSuitableForStageGroup(
-    lesson: Lesson<ILessonMetadata, IStageGroupMetadataMap, IStageMetadataMap>,
+    lesson: Lesson<
+      ILessonMetadataInterface,
+      IStageGroupMetadataMapInterface,
+      IStageMetadataMapInterface
+    >,
     targetLanguageItemId: number
   ) {
     const { tasks } = lesson;
@@ -116,10 +124,14 @@ export class TaskService<
   }
 
   pickAllTasksInStage(
-    lesson: Lesson<ILessonMetadata, IStageGroupMetadataMap, IStageMetadataMap>,
+    lesson: Lesson<
+      ILessonMetadataInterface,
+      IStageGroupMetadataMapInterface,
+      IStageMetadataMapInterface
+    >,
     targetLanguageItemId: number,
 
-    stageName: keyof IStageMetadataMap
+    stageName: keyof IStageMetadataMapInterface
   ) {
     const { tasks } = lesson;
 
@@ -135,7 +147,9 @@ export class TaskService<
   async updateTask(
     lessonId: string,
     taskId: number,
-    payload: Partial<Task<IStageGroupMetadataMap, IStageMetadataMap>>
+    payload: Partial<
+      Task<IStageGroupMetadataMapInterface, IStageMetadataMapInterface>
+    >
   ) {
     const lesson = await this.lessonService.getLessonById(lessonId);
     if (!lesson) return;
@@ -169,7 +183,7 @@ export class TaskService<
   async updateStageTiming(
     lessonId: string,
     taskId: number,
-    stageName: keyof IStageMetadataMap,
+    stageName: keyof IStageMetadataMapInterface,
     timing: number
   ) {
     return await this.__updateStage(lessonId, taskId, stageName, { timing });
@@ -179,7 +193,7 @@ export class TaskService<
     lessonId: string,
     targetLanguageItemId: number,
     taskId: number,
-    stageGroupName: keyof IStageGroupMetadataMap
+    stageGroupName: keyof IStageGroupMetadataMapInterface
   ) {
     const task = await this.getTaskById(lessonId, taskId);
     if (!task) return;
@@ -201,14 +215,14 @@ export class TaskService<
     targetLanguageItemId: number,
     taskId: number,
 
-    stageGroupMetadataMap: IStageGroupMetadataMap,
+    stageGroupMetadataMap: IStageGroupMetadataMapInterface,
 
-    stageMetadataMap: IStageMetadataMap,
+    stageMetadataMap: IStageMetadataMapInterface,
     stageMetadataService: StageMetadataService<
-      IStageGroupMetadataMap,
-      IStageMetadataMap
+      IStageGroupMetadataMapInterface,
+      IStageMetadataMapInterface
     >,
-    stageName: keyof IStageMetadataMap
+    stageName: keyof IStageMetadataMapInterface
   ) {
     const task = await this.getTaskById(lessonId, taskId);
     if (!task) return;
@@ -252,7 +266,7 @@ export class TaskService<
     lessonId: string,
     targetLanguageItemId: number,
     taskId: number,
-    stageGroupName: keyof IStageGroupMetadataMap
+    stageGroupName: keyof IStageGroupMetadataMapInterface
   ) {
     return await this.__filterStageGroups(
       lessonId,
@@ -270,14 +284,14 @@ export class TaskService<
     targetLanguageItemId: number,
     taskId: number,
 
-    stageGroupMetadataMap: IStageGroupMetadataMap,
+    stageGroupMetadataMap: IStageGroupMetadataMapInterface,
 
-    stageMetadataMap: IStageMetadataMap,
+    stageMetadataMap: IStageMetadataMapInterface,
     stageMetadataService: StageMetadataService<
-      IStageGroupMetadataMap,
-      IStageMetadataMap
+      IStageGroupMetadataMapInterface,
+      IStageMetadataMapInterface
     >,
-    stageName: keyof IStageMetadataMap
+    stageName: keyof IStageMetadataMapInterface
   ) {
     const stageMetadata = stageMetadataService.pickStageMetadataByName(
       stageMetadataMap,
@@ -310,8 +324,8 @@ export class TaskService<
   async addStageProcedure(
     lessonId: string,
     taskId: number,
-    stageName: keyof IStageMetadataMap,
-    payload: TaskProcedure
+    stageName: keyof IStageMetadataMapInterface,
+    payload: TaskProcedureInterface
   ) {
     const stage = await this.getStageByName(lessonId, taskId, stageName);
     if (!stage) return;
@@ -332,9 +346,9 @@ export class TaskService<
   async addStageProcedureInPlace(
     lessonId: string,
     taskId: number,
-    stageName: keyof IStageMetadataMap,
+    stageName: keyof IStageMetadataMapInterface,
     procedureId: number,
-    payload: TaskProcedure
+    payload: TaskProcedureInterface
   ) {
     const stage = await this.getStageByName(lessonId, taskId, stageName);
     if (!stage) return;
@@ -365,9 +379,9 @@ export class TaskService<
   async editStageProcedure(
     lessonId: string,
     taskId: number,
-    stageName: keyof IStageMetadataMap,
+    stageName: keyof IStageMetadataMapInterface,
     procedureId: number,
-    payload: Partial<TaskProcedure>
+    payload: Partial<TaskProcedureInterface>
   ) {
     const procedure = await this.getProcedureById(
       lessonId,
@@ -400,12 +414,12 @@ export class TaskService<
     lessonId: string,
     pendingProcedure: {
       taskId: number;
-      stageName: keyof IStageMetadataMap;
-      procedure: TaskProcedure;
+      stageName: keyof IStageMetadataMapInterface;
+      procedure: TaskProcedureInterface;
     },
     targetProcedureSlot: {
       taskId: number;
-      stageName: keyof IStageMetadataMap;
+      stageName: keyof IStageMetadataMapInterface;
       procedureId?: number;
     }
   ) {
@@ -469,7 +483,7 @@ export class TaskService<
   async removeStageProcedure(
     lessonId: string,
     taskId: number,
-    stageName: keyof IStageMetadataMap,
+    stageName: keyof IStageMetadataMapInterface,
     procedureId: number
   ) {
     const stage = await this.getStageByName(lessonId, taskId, stageName);
@@ -487,9 +501,9 @@ export class TaskService<
   //
 
   private __isTaskInStageGroup(
-    task: Task<IStageGroupMetadataMap, IStageMetadataMap>,
+    task: Task<IStageGroupMetadataMapInterface, IStageMetadataMapInterface>,
     targetLanguageItemId: number,
-    stageGroupName: keyof IStageGroupMetadataMap
+    stageGroupName: keyof IStageGroupMetadataMapInterface
   ) {
     return task.stageGroups.some(
       this.__stageGroupConditionsStrict(targetLanguageItemId, stageGroupName)
@@ -497,9 +511,9 @@ export class TaskService<
   }
 
   private __isTaskInStageStrict(
-    task: Task<IStageGroupMetadataMap, IStageMetadataMap>,
+    task: Task<IStageGroupMetadataMapInterface, IStageMetadataMapInterface>,
     targetLanguageItemId: number,
-    stageName: keyof IStageMetadataMap
+    stageName: keyof IStageMetadataMapInterface
   ) {
     return task.stages.some(
       this.__stageConditionsStrict(targetLanguageItemId, stageName)
@@ -507,14 +521,14 @@ export class TaskService<
   }
 
   private __isTaskInStage(
-    task: Task<IStageGroupMetadataMap, IStageMetadataMap>,
-    stageName: keyof IStageMetadataMap
+    task: Task<IStageGroupMetadataMapInterface, IStageMetadataMapInterface>,
+    stageName: keyof IStageMetadataMapInterface
   ) {
     return task.stages.some(this.__stageConditions(stageName));
   }
 
   private __isTargetLanguageItemSuitableForTask(
-    task: Task<IStageGroupMetadataMap, IStageMetadataMap>,
+    task: Task<IStageGroupMetadataMapInterface, IStageMetadataMapInterface>,
     targetLanguageItemId: number
   ) {
     return (
@@ -528,7 +542,7 @@ export class TaskService<
   private async __addStageGroup(
     lessonId: string,
     taskId: number,
-    payload: TaskStageGroup<IStageGroupMetadataMap>
+    payload: TaskStageGroupInterface<IStageGroupMetadataMapInterface>
   ) {
     const task = await this.getTaskById(lessonId, taskId);
     if (!task) return;
@@ -541,7 +555,10 @@ export class TaskService<
   private async __addStage(
     lessonId: string,
     taskId: number,
-    payload: TaskStage<IStageGroupMetadataMap, IStageMetadataMap>
+    payload: TaskStageInterface<
+      IStageGroupMetadataMapInterface,
+      IStageMetadataMapInterface
+    >
   ) {
     const task = await this.getTaskById(lessonId, taskId);
     if (!task) return;
@@ -567,7 +584,7 @@ export class TaskService<
   async getStageByName(
     lessonId: string,
     taskId: number,
-    stageName: keyof IStageMetadataMap
+    stageName: keyof IStageMetadataMapInterface
   ) {
     const task = await this.getTaskById(lessonId, taskId);
     if (!task) return;
@@ -583,7 +600,7 @@ export class TaskService<
   async getProcedureById(
     lessonId: string,
     taskId: number,
-    stageName: keyof IStageMetadataMap,
+    stageName: keyof IStageMetadataMapInterface,
     procedureId: number
   ) {
     const stage = await this.getStageByName(lessonId, taskId, stageName);
@@ -602,7 +619,9 @@ export class TaskService<
   private async __filterStageGroups(
     lessonId: string,
     taskId: number,
-    conditions: (stageGroup: TaskStageGroup<IStageGroupMetadataMap>) => boolean
+    conditions: (
+      stageGroup: TaskStageGroupInterface<IStageGroupMetadataMapInterface>
+    ) => boolean
   ) {
     const task = await this.getTaskById(lessonId, taskId);
     if (!task) return;
@@ -616,7 +635,10 @@ export class TaskService<
     lessonId: string,
     taskId: number,
     conditions: (
-      stage: TaskStage<IStageGroupMetadataMap, IStageMetadataMap>
+      stage: TaskStageInterface<
+        IStageGroupMetadataMapInterface,
+        IStageMetadataMapInterface
+      >
     ) => boolean
   ) {
     const task = await this.getTaskById(lessonId, taskId);
@@ -630,8 +652,13 @@ export class TaskService<
   private async __updateStage(
     lessonId: string,
     taskId: number,
-    stageName: keyof IStageMetadataMap,
-    payload: Partial<TaskStage<IStageGroupMetadataMap, IStageMetadataMap>>
+    stageName: keyof IStageMetadataMapInterface,
+    payload: Partial<
+      TaskStageInterface<
+        IStageGroupMetadataMapInterface,
+        IStageMetadataMapInterface
+      >
+    >
   ) {
     const task = await this.getTaskById(lessonId, taskId);
     if (!task) return;
@@ -653,9 +680,9 @@ export class TaskService<
   private async __updateStageProcedure(
     lessonId: string,
     taskId: number,
-    stageName: keyof IStageMetadataMap,
+    stageName: keyof IStageMetadataMapInterface,
     procedureId: number,
-    payload: Partial<TaskProcedure>
+    payload: Partial<TaskProcedureInterface>
   ) {
     const stage = await this.getStageByName(lessonId, taskId, stageName);
     if (!stage) return;
@@ -679,24 +706,35 @@ export class TaskService<
   //
   private __stageGroupConditionsStrict(
     targetLanguageItemId: number,
-    stageGroupName: keyof IStageGroupMetadataMap
+    stageGroupName: keyof IStageGroupMetadataMapInterface
   ) {
-    return (stageGroup: TaskStageGroup<IStageGroupMetadataMap>) =>
+    return (
+      stageGroup: TaskStageGroupInterface<IStageGroupMetadataMapInterface>
+    ) =>
       stageGroup.targetLanguageItemId === targetLanguageItemId &&
       stageGroup.name === stageGroupName;
   }
 
   private __stageConditionsStrict(
     targetLanguageItemId: number,
-    stageName: keyof IStageMetadataMap
+    stageName: keyof IStageMetadataMapInterface
   ) {
-    return (stage: TaskStage<IStageGroupMetadataMap, IStageMetadataMap>) =>
+    return (
+      stage: TaskStageInterface<
+        IStageGroupMetadataMapInterface,
+        IStageMetadataMapInterface
+      >
+    ) =>
       stage.targetLanguageItemId === targetLanguageItemId &&
       stage.name === stageName;
   }
 
-  private __stageConditions(stageName: keyof IStageMetadataMap) {
-    return (stage: TaskStage<IStageGroupMetadataMap, IStageMetadataMap>) =>
-      stage.name === stageName;
+  private __stageConditions(stageName: keyof IStageMetadataMapInterface) {
+    return (
+      stage: TaskStageInterface<
+        IStageGroupMetadataMapInterface,
+        IStageMetadataMapInterface
+      >
+    ) => stage.name === stageName;
   }
 }

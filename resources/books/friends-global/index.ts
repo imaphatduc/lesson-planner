@@ -1,3 +1,3 @@
-import { FG_lessonMetadataMap, FG_introLessonMetadataMap } from "./types";
+import { FG_lessonMetadataMap, FG_introLessonMetadataMap } from "./lesson";
 
 export { FG_lessonMetadataMap, FG_introLessonMetadataMap };

@@ -1,28 +1,28 @@
 import type { LessonService } from "./LessonService";
 
 import type {
-  StageMetadataMap,
-  StageGroupMetadataMap,
-  LessonMetadataMap,
+  StageMetadataMapInterface,
+  StageGroupMetadataMapInterface,
+  LessonMetadataMapInterface,
   TargetLanguageItem,
 } from "~/models";
 
 export class TargetLanguageItemService<
-  ILessonMetadata extends LessonMetadataMap,
-  IStageGroupMetadataMap extends StageGroupMetadataMap,
-  IStageMetadataMap extends StageMetadataMap<IStageGroupMetadataMap>
+  ILessonMetadataMapInterface extends LessonMetadataMapInterface,
+  IStageGroupMetadataMapInterface extends StageGroupMetadataMapInterface,
+  IStageMetadataMapInterface extends StageMetadataMapInterface<IStageGroupMetadataMapInterface>
 > {
   lessonService: LessonService<
-    ILessonMetadata,
-    IStageGroupMetadataMap,
-    IStageMetadataMap
+    ILessonMetadataMapInterface,
+    IStageGroupMetadataMapInterface,
+    IStageMetadataMapInterface
   >;
 
   constructor(
     lessonService: LessonService<
-      ILessonMetadata,
-      IStageGroupMetadataMap,
-      IStageMetadataMap
+      ILessonMetadataMapInterface,
+      IStageGroupMetadataMapInterface,
+      IStageMetadataMapInterface
     >
   ) {
     this.lessonService = lessonService;

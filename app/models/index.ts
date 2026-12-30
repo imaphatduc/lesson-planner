@@ -1,28 +1,35 @@
 import type {
-  StageGroupMetadata,
-  StageGroupMetadataMap,
-} from "./StageGroupMetadata";
-import type { StageMetadata, StageMetadataMap } from "./StageMetadata";
-import type { TaskStageGroup, TaskProcedure, TaskStage } from "./Task";
+  StageGroupMetadataInterface,
+  StageGroupMetadataMapInterface,
+} from "./StageGroupMetadataInterface.type";
 import type {
-  LessonMetadata,
-  LessonMetadataMap,
+  StageMetadataInterface,
+  StageMetadataMapInterface,
+} from "./StageMetadataInterface.type";
+import type {
+  TaskStageGroupInterface,
+  TaskProcedureInterface,
+  TaskStageInterface,
+} from "./Task";
+import type {
+  LessonMetadataInterface,
+  LessonMetadataMapInterface,
   LessonObjectives,
 } from "./Lesson";
 
 export type {
-  StageGroupMetadata,
-  StageGroupMetadataMap,
+  StageGroupMetadataInterface,
+  StageGroupMetadataMapInterface,
   //
-  StageMetadata,
-  StageMetadataMap,
+  StageMetadataInterface,
+  StageMetadataMapInterface,
   //
-  TaskStageGroup,
-  TaskProcedure,
-  TaskStage,
+  TaskStageGroupInterface,
+  TaskProcedureInterface,
+  TaskStageInterface,
   //
-  LessonMetadata,
-  LessonMetadataMap,
+  LessonMetadataInterface,
+  LessonMetadataMapInterface,
   LessonObjectives,
 };
 

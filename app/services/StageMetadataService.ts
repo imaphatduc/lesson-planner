@@ -1,20 +1,23 @@
-import type { StageMetadataMap, StageGroupMetadataMap } from "~/models";
+import type {
+  StageMetadataMapInterface,
+  StageGroupMetadataMapInterface,
+} from "~/models";
 
 export class StageMetadataService<
-  IStageGroupMetadataMap extends StageGroupMetadataMap,
-  IStageMetadataMap extends StageMetadataMap<IStageGroupMetadataMap>
+  IStageGroupMetadataMapInterface extends StageGroupMetadataMapInterface,
+  IStageMetadataMapInterface extends StageMetadataMapInterface<IStageGroupMetadataMapInterface>
 > {
   pickStageMetadataByName(
-    stageMetadataMap: IStageMetadataMap,
-    stageName: keyof IStageMetadataMap
-  ): IStageMetadataMap[keyof IStageMetadataMap] {
+    stageMetadataMap: IStageMetadataMapInterface,
+    stageName: keyof IStageMetadataMapInterface
+  ): IStageMetadataMapInterface[keyof IStageMetadataMapInterface] {
     return stageMetadataMap[stageName];
   }
 
   pickStageGroupMetadata(
-    stageGroupMetadataMap: IStageGroupMetadataMap,
-    stageMetadata: IStageMetadataMap[keyof IStageMetadataMap]
-  ): IStageGroupMetadataMap[keyof IStageGroupMetadataMap] {
+    stageGroupMetadataMap: IStageGroupMetadataMapInterface,
+    stageMetadata: IStageMetadataMapInterface[keyof IStageMetadataMapInterface]
+  ): IStageGroupMetadataMapInterface[keyof IStageGroupMetadataMapInterface] {
     const groupName = stageMetadata.groupName;
     return stageGroupMetadataMap[groupName];
   }

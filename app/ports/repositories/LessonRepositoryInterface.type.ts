@@ -1,55 +1,79 @@
 import type {
-  StageMetadataMap,
-  StageGroupMetadataMap,
-  LessonMetadataMap,
+  StageMetadataMapInterface,
+  StageGroupMetadataMapInterface,
+  LessonMetadataMapInterface,
 } from "~/models";
 import { Lesson } from "~/models";
 
 export interface LessonRepositoryInterface<
-  ILessonMetadataMap extends LessonMetadataMap,
-  IStageGroupMetadataMap extends StageGroupMetadataMap,
-  IStageMetadataMap extends StageMetadataMap<IStageGroupMetadataMap>
+  ILessonMetadataMapInterface extends LessonMetadataMapInterface,
+  IStageGroupMetadataMapInterface extends StageGroupMetadataMapInterface,
+  IStageMetadataMapInterface extends StageMetadataMapInterface<IStageGroupMetadataMapInterface>
 > {
   subscribe: (listener: () => void) => () => boolean;
 
   addMany: (
     payload: Lesson<
-      ILessonMetadataMap,
-      IStageGroupMetadataMap,
-      IStageMetadataMap
+      ILessonMetadataMapInterface,
+      IStageGroupMetadataMapInterface,
+      IStageMetadataMapInterface
     >[]
   ) => Promise<
-    Lesson<ILessonMetadataMap, IStageGroupMetadataMap, IStageMetadataMap>[]
+    Lesson<
+      ILessonMetadataMapInterface,
+      IStageGroupMetadataMapInterface,
+      IStageMetadataMapInterface
+    >[]
   >;
 
   add: (
     payload: Lesson<
-      ILessonMetadataMap,
-      IStageGroupMetadataMap,
-      IStageMetadataMap
+      ILessonMetadataMapInterface,
+      IStageGroupMetadataMapInterface,
+      IStageMetadataMapInterface
     >
   ) => Promise<
-    Lesson<ILessonMetadataMap, IStageGroupMetadataMap, IStageMetadataMap>
+    Lesson<
+      ILessonMetadataMapInterface,
+      IStageGroupMetadataMapInterface,
+      IStageMetadataMapInterface
+    >
   >;
 
   getAll: () => Promise<
-    Lesson<ILessonMetadataMap, IStageGroupMetadataMap, IStageMetadataMap>[]
+    Lesson<
+      ILessonMetadataMapInterface,
+      IStageGroupMetadataMapInterface,
+      IStageMetadataMapInterface
+    >[]
   >;
 
   get: (
     id: string
   ) => Promise<
-    | Lesson<ILessonMetadataMap, IStageGroupMetadataMap, IStageMetadataMap>
+    | Lesson<
+        ILessonMetadataMapInterface,
+        IStageGroupMetadataMapInterface,
+        IStageMetadataMapInterface
+      >
     | undefined
   >;
 
   update: (
     id: string,
     payload: Partial<
-      Lesson<ILessonMetadataMap, IStageGroupMetadataMap, IStageMetadataMap>
+      Lesson<
+        ILessonMetadataMapInterface,
+        IStageGroupMetadataMapInterface,
+        IStageMetadataMapInterface
+      >
     >
   ) => Promise<
-    | Lesson<ILessonMetadataMap, IStageGroupMetadataMap, IStageMetadataMap>
+    | Lesson<
+        ILessonMetadataMapInterface,
+        IStageGroupMetadataMapInterface,
+        IStageMetadataMapInterface
+      >
     | undefined
   >;
 }

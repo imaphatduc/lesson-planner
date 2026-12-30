@@ -1,9 +1,9 @@
 import type { LessonRepositoryInterface } from "~/ports/repositories";
 
 import type {
-  StageMetadataMap,
-  StageGroupMetadataMap,
-  LessonMetadataMap,
+  StageMetadataMapInterface,
+  StageGroupMetadataMapInterface,
+  LessonMetadataMapInterface,
   Lesson,
   LessonObjectives,
 } from "~/models";
@@ -11,21 +11,21 @@ import type {
 import { v4 as uuid } from "uuid";
 
 export class LessonService<
-  ILessonMetadataMap extends LessonMetadataMap,
-  IStageGroupMetadataMap extends StageGroupMetadataMap,
-  IStageMetadataMap extends StageMetadataMap<IStageGroupMetadataMap>
+  ILessonMetadataMapInterface extends LessonMetadataMapInterface,
+  IStageGroupMetadataMapInterface extends StageGroupMetadataMapInterface,
+  IStageMetadataMapInterface extends StageMetadataMapInterface<IStageGroupMetadataMapInterface>
 > {
   private lessonRepository: LessonRepositoryInterface<
-    ILessonMetadataMap,
-    IStageGroupMetadataMap,
-    IStageMetadataMap
+    ILessonMetadataMapInterface,
+    IStageGroupMetadataMapInterface,
+    IStageMetadataMapInterface
   >;
 
   constructor(
     lessonRepository: LessonRepositoryInterface<
-      ILessonMetadataMap,
-      IStageGroupMetadataMap,
-      IStageMetadataMap
+      ILessonMetadataMapInterface,
+      IStageGroupMetadataMapInterface,
+      IStageMetadataMapInterface
     >
   ) {
     this.lessonRepository = lessonRepository;
@@ -36,11 +36,11 @@ export class LessonService<
   //
 
   async addManyLesson(
-    lessonMetadataMap: ILessonMetadataMap,
+    lessonMetadataMap: ILessonMetadataMapInterface,
     payload: Lesson<
-      ILessonMetadataMap,
-      IStageGroupMetadataMap,
-      IStageMetadataMap
+      ILessonMetadataMapInterface,
+      IStageGroupMetadataMapInterface,
+      IStageMetadataMapInterface
     >[]
   ) {
     const lessons = await this.lessonRepository.getAll();
@@ -67,11 +67,11 @@ export class LessonService<
   }
 
   async addLesson(
-    lessonMetadataMap: ILessonMetadataMap,
+    lessonMetadataMap: ILessonMetadataMapInterface,
     payload: Lesson<
-      ILessonMetadataMap,
-      IStageGroupMetadataMap,
-      IStageMetadataMap
+      ILessonMetadataMapInterface,
+      IStageGroupMetadataMapInterface,
+      IStageMetadataMapInterface
     >
   ) {
     const lessons = await this.lessonRepository.getAll();
@@ -99,11 +99,11 @@ export class LessonService<
   }
 
   getLessonLabel(
-    lessonMetadataMap: ILessonMetadataMap,
+    lessonMetadataMap: ILessonMetadataMapInterface,
     lesson: Lesson<
-      ILessonMetadataMap,
-      IStageGroupMetadataMap,
-      IStageMetadataMap
+      ILessonMetadataMapInterface,
+      IStageGroupMetadataMapInterface,
+      IStageMetadataMapInterface
     >
   ) {
     const lessonMetadata = lessonMetadataMap[lesson.code];
@@ -118,7 +118,11 @@ export class LessonService<
   async updateLesson(
     lessonId: string,
     payload: Partial<
-      Lesson<ILessonMetadataMap, IStageGroupMetadataMap, IStageMetadataMap>
+      Lesson<
+        ILessonMetadataMapInterface,
+        IStageGroupMetadataMapInterface,
+        IStageMetadataMapInterface
+      >
     >
   ) {
     return await this.lessonRepository.update(lessonId, payload);
@@ -159,16 +163,16 @@ export class LessonService<
   //
 
   private __areSameLessons(
-    lessonMetadataMap: ILessonMetadataMap,
+    lessonMetadataMap: ILessonMetadataMapInterface,
     lessonA: Lesson<
-      ILessonMetadataMap,
-      IStageGroupMetadataMap,
-      IStageMetadataMap
+      ILessonMetadataMapInterface,
+      IStageGroupMetadataMapInterface,
+      IStageMetadataMapInterface
     >,
     lessonB: Lesson<
-      ILessonMetadataMap,
-      IStageGroupMetadataMap,
-      IStageMetadataMap
+      ILessonMetadataMapInterface,
+      IStageGroupMetadataMapInterface,
+      IStageMetadataMapInterface
     >
   ) {
     return (

@@ -7,9 +7,9 @@ import type {
 import type { LessonRepositoryInterface } from "~/ports/repositories";
 
 import type {
-  LessonMetadataMap,
-  StageGroupMetadataMap,
-  StageMetadataMap,
+  LessonMetadataMapInterface,
+  StageGroupMetadataMapInterface,
+  StageMetadataMapInterface,
 } from "~/models";
 import { Lesson, TargetLanguageItem, Task } from "~/models";
 import type { TaskStage, TaskStageGroup } from "~/models";
@@ -17,14 +17,14 @@ import type { TaskStage, TaskStageGroup } from "~/models";
 import type { DatabaseTable } from "../lib";
 
 export class LessonRepository<
-  ILessonMetadataMap extends LessonMetadataMap,
-  IStageGroupMetadataMap extends StageGroupMetadataMap,
-  IStageMetadataMap extends StageMetadataMap<IStageGroupMetadataMap>
+  ILessonMetadataMapInterface extends LessonMetadataMapInterface,
+  IStageGroupMetadataMapInterface extends StageGroupMetadataMapInterface,
+  IStageMetadataMapInterface extends StageMetadataMapInterface<IStageGroupMetadataMapInterface>
 > implements
     LessonRepositoryInterface<
-      ILessonMetadataMap,
-      IStageGroupMetadataMap,
-      IStageMetadataMap
+      ILessonMetadataMapInterface,
+      IStageGroupMetadataMapInterface,
+      IStageMetadataMapInterface
     >
 {
   lessonTable: DatabaseTable<LessonSchema>;
@@ -39,9 +39,9 @@ export class LessonRepository<
 
   async addMany(
     payload: Lesson<
-      ILessonMetadataMap,
-      IStageGroupMetadataMap,
-      IStageMetadataMap
+      ILessonMetadataMapInterface,
+      IStageGroupMetadataMapInterface,
+      IStageMetadataMapInterface
     >[]
   ) {
     await this.lessonTable.addMany(payload);
@@ -50,9 +50,9 @@ export class LessonRepository<
 
   async add(
     payload: Lesson<
-      ILessonMetadataMap,
-      IStageGroupMetadataMap,
-      IStageMetadataMap
+      ILessonMetadataMapInterface,
+      IStageGroupMetadataMapInterface,
+      IStageMetadataMapInterface
     >
   ) {
     await this.lessonTable.add(payload);
@@ -79,7 +79,11 @@ export class LessonRepository<
   async update(
     id: string,
     payload: Partial<
-      Lesson<ILessonMetadataMap, IStageGroupMetadataMap, IStageMetadataMap>
+      Lesson<
+        ILessonMetadataMapInterface,
+        IStageGroupMetadataMapInterface,
+        IStageMetadataMapInterface
+      >
     >
   ) {
     await this.lessonTable.update(id, payload);
@@ -96,13 +100,13 @@ export class LessonRepository<
 
   private __buildLesson(lesson: LessonSchema) {
     return new Lesson<
-      ILessonMetadataMap,
-      IStageGroupMetadataMap,
-      IStageMetadataMap
+      ILessonMetadataMapInterface,
+      IStageGroupMetadataMapInterface,
+      IStageMetadataMapInterface
     >({
       id: lesson.id,
       name: lesson.name,
-      code: lesson.code as Extract<keyof ILessonMetadataMap, string>,
+      code: lesson.code as Extract<keyof ILessonMetadataMapInterface, string>,
       objectives: lesson.objectives,
       book: lesson.book,
       grade: lesson.grade,
@@ -130,13 +134,17 @@ export class LessonRepository<
   }
 
   private __buildTask(task: TaskSchema) {
-    return new Task<IStageGroupMetadataMap, IStageMetadataMap>({
+    return new Task<
+      IStageGroupMetadataMapInterface,
+      IStageMetadataMapInterface
+    >({
       id: task.id,
       instructions: task.instructions,
-      stageGroups: task.stageGroups as TaskStageGroup<IStageGroupMetadataMap>[],
+      stageGroups:
+        task.stageGroups as TaskStageGroup<IStageGroupMetadataMapInterface>[],
       stages: task.stages as TaskStage<
-        IStageGroupMetadataMap,
-        IStageMetadataMap
+        IStageGroupMetadataMapInterface,
+        IStageMetadataMapInterface
       >[],
       field: task.field,
       audio: task.audio,
