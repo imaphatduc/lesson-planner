@@ -1,4 +1,6 @@
-import { lessonMetadataMap, type ILesson } from "~/utils/lib";
+import { bookMetadataMap } from "resources/books";
+
+import type { ILesson } from "~/utils/lib";
 
 interface Props {
   lesson: ILesson;
@@ -11,6 +13,8 @@ const MyLesson = ({
   previewingLessonId,
   setPreviewingLessonId,
 }: Props) => {
+  const lessonMetadataMap = bookMetadataMap[lesson.bookCode].lessonMetadataMap;
+
   return (
     <li
       key={lesson.id}
@@ -21,7 +25,7 @@ const MyLesson = ({
       }
     >
       <p className="text-xs">
-        {lesson.book} {lesson.grade}
+        {lesson.bookCode} {lesson.grade}
         {" | "}
         <span className="text-orange-300">
           {lessonMetadataMap[lesson.code].field}

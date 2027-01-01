@@ -1,17 +1,23 @@
-import type { BookCode } from "../Book";
+import type { BookMetadataMapInterface } from "../Book";
+import type { ProcedureMetadataMapInterface } from "../Procedure";
+import type { LessonMetadataMapInterface } from "./LessonMetadataInterface.type";
 import type { StageGroupMetadataMapInterface } from "../StageGroupMetadataInterface.type";
 import type { StageMetadataMapInterface } from "../StageMetadataInterface.type";
 
 import { TargetLanguageItem } from "../TargetLanguageItem";
 import { Task } from "../Task";
 
-import type { LessonMetadataMapInterface } from "./LessonMetadataInterface.type";
 import type { LessonObjectives } from "./LessonObjectives.type";
 
 export class Lesson<
   ILessonMetadataMapInterface extends LessonMetadataMapInterface,
+  IBookMetadataMapInterface extends BookMetadataMapInterface<ILessonMetadataMapInterface>,
   IStageGroupMetadataMapInterface extends StageGroupMetadataMapInterface,
-  IStageMetadataMapInterface extends StageMetadataMapInterface<IStageGroupMetadataMapInterface>
+  IStageMetadataMapInterface extends StageMetadataMapInterface<IStageGroupMetadataMapInterface>,
+  IProcedureMetadataMapInterface extends ProcedureMetadataMapInterface<
+    IStageGroupMetadataMapInterface,
+    IStageMetadataMapInterface
+  >
 > {
   id: string;
   no?: number;
@@ -20,7 +26,8 @@ export class Lesson<
   /**
    * Book code
    */
-  book: BookCode;
+  bookCode: Extract<keyof IBookMetadataMapInterface, string>;
+  procedureCode: Extract<keyof IProcedureMetadataMapInterface, string>;
   grade: number;
   unit: number;
   unitName: string;
@@ -37,7 +44,8 @@ export class Lesson<
     name: string;
     code: Extract<keyof ILessonMetadataMapInterface, string>;
     objectives: LessonObjectives;
-    book: BookCode;
+    bookCode: Extract<keyof IBookMetadataMapInterface, string>;
+    procedureCode: Extract<keyof IProcedureMetadataMapInterface, string>;
     grade: number;
     unit: number;
     unitName: string;
@@ -52,7 +60,8 @@ export class Lesson<
     this.name = lesson.name;
     this.code = lesson.code;
     this.objectives = lesson.objectives;
-    this.book = lesson.book;
+    this.bookCode = lesson.bookCode;
+    this.procedureCode = lesson.procedureCode;
     this.grade = lesson.grade;
     this.unit = lesson.unit;
     this.unitName = lesson.unitName;

@@ -2,24 +2,22 @@ import type {
   ILesson,
   ITargetLanguageItem,
   ITask,
-  IProcedure,
   ILessonRepository,
+  IBookMetadataService,
+  IProcedureMetadataService,
   ILessonService,
   ITargetLanguageItemService,
   ITaskService,
-  IStageGroupMetadataService,
-  IStageMetadataService,
 } from "./types";
 
 export type {
   ILesson,
   ITargetLanguageItem,
   ITask,
-  IProcedure,
   ILessonRepository,
+  IBookMetadataService,
+  IProcedureMetadataService,
   ILessonService,
   ITargetLanguageItemService,
   ITaskService,
-  IStageGroupMetadataService,
-  IStageMetadataService,
 };

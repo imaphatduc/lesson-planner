@@ -14,7 +14,8 @@ export interface LessonSchema {
   name: string;
   code: string;
   objectives: LessonObjectives;
-  book: string;
+  bookCode: string;
+  procedureCode: string;
   grade: number;
   unit: number;
   unitName: string;

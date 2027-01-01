@@ -2,14 +2,19 @@ import type { PropsWithChildren } from "react";
 
 //
 
+import { bookMetadataMap } from "resources/books";
+
 import type { ILesson } from "~/utils/lib";
-import { lessonMetadataMap } from "~/utils/lib";
 
 interface Props {
   lesson: ILesson;
 }
 
 const LessonLayout = ({ lesson, children }: PropsWithChildren<Props>) => {
+  const { bookCode } = lesson;
+
+  const lessonMetadataMap = bookMetadataMap[bookCode].lessonMetadataMap;
+
   const lessonMetadata = lessonMetadataMap[lesson.code];
 
   return (

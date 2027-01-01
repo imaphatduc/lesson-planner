@@ -2,10 +2,11 @@ import { use } from "react";
 
 //
 
+import { procedureMetadataMap } from "resources/procedures";
+
 import { LessonContext, MyLessonContext } from "~/contexts";
 
-import type { IStageGroupName, ITargetLanguageItem } from "~/utils/lib";
-import { stageGroupMetadataMap, stageMetadataMap } from "~/utils/lib";
+import type { ITargetLanguageItem } from "~/utils/lib";
 
 import {
   MultipleSelection,
@@ -21,8 +22,7 @@ interface Props {
 }
 
 const EditLanguageItemView = ({ targetLanguageItem }: Props) => {
-  const { stageGroupMetadataService, stageMetadataService } =
-    use(MyLessonContext);
+  const { procedureMetadataService } = use(MyLessonContext);
 
   const { lesson, taskService, targetLanguageItemService } = use(LessonContext);
 
@@ -42,30 +42,24 @@ const EditLanguageItemView = ({ targetLanguageItem }: Props) => {
   const tasksInSettingContextStageGroup = taskService.pickAllTasksInStageGroup(
     lesson,
     targetLanguageItem.id,
-    stageGroupMetadataMap,
-    stageGroupMetadataService,
-    stageMetadataMap,
-    stageMetadataService,
+    procedureMetadataMap,
+    procedureMetadataService,
     "Setting context"
   );
 
   const tasksInPresentationStageGroup = taskService.pickAllTasksInStageGroup(
     lesson,
     targetLanguageItem.id,
-    stageGroupMetadataMap,
-    stageGroupMetadataService,
-    stageMetadataMap,
-    stageMetadataService,
+    procedureMetadataMap,
+    procedureMetadataService,
     "Presentation"
   );
 
   const tasksInPracticeStageGroup = taskService.pickAllTasksInStageGroup(
     lesson,
     targetLanguageItem.id,
-    stageGroupMetadataMap,
-    stageGroupMetadataService,
-    stageMetadataMap,
-    stageMetadataService,
+    procedureMetadataMap,
+    procedureMetadataService,
     "Practice"
   );
 
@@ -134,7 +128,7 @@ const EditLanguageItemView = ({ targetLanguageItem }: Props) => {
               lesson.id,
               targetLanguageItem.id,
               taskId,
-              stageGroupName as IStageGroupName
+              stageGroupName
             )
           }
           removeSelectedOption={async (taskId: number) =>
@@ -189,7 +183,7 @@ const EditLanguageItemView = ({ targetLanguageItem }: Props) => {
               lesson.id,
               targetLanguageItem.id,
               taskId,
-              stageGroupName as IStageGroupName
+              stageGroupName
             )
           }
           removeSelectedOption={async (taskId: number) =>

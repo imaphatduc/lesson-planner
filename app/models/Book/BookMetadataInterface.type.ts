@@ -1,8 +1,14 @@
-import { bookMetadataMap } from "./bookMetadataMap";
+import type { LessonMetadataMapInterface } from "../Lesson";
 
-export type BookMetadataMapInterface = typeof bookMetadataMap;
+export interface BookMetadataInterface<
+  ILessonMetadataMapInterface extends LessonMetadataMapInterface
+> {
+  name: string;
+  lessonMetadataMap: ILessonMetadataMapInterface;
+}
 
-export type BookMetadataInterface =
-  BookMetadataMapInterface[keyof typeof bookMetadataMap];
-
-export type BookCode = keyof typeof bookMetadataMap;
+export interface BookMetadataMapInterface<
+  ILessonMetadataMapInterface extends LessonMetadataMapInterface
+> {
+  [bookCode: string]: BookMetadataInterface<ILessonMetadataMapInterface>;
+}

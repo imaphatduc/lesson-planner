@@ -2,49 +2,66 @@ import type {
   StageMetadataMapInterface,
   StageGroupMetadataMapInterface,
   LessonMetadataMapInterface,
+  BookMetadataMapInterface,
+  ProcedureMetadataMapInterface,
 } from "~/models";
 import { Lesson } from "~/models";
 
 export interface LessonRepositoryInterface<
   ILessonMetadataMapInterface extends LessonMetadataMapInterface,
+  IBookMetadataMapInterface extends BookMetadataMapInterface<ILessonMetadataMapInterface>,
   IStageGroupMetadataMapInterface extends StageGroupMetadataMapInterface,
-  IStageMetadataMapInterface extends StageMetadataMapInterface<IStageGroupMetadataMapInterface>
+  IStageMetadataMapInterface extends StageMetadataMapInterface<IStageGroupMetadataMapInterface>,
+  IProcedureMetadataMapInterface extends ProcedureMetadataMapInterface<
+    IStageGroupMetadataMapInterface,
+    IStageMetadataMapInterface
+  >
 > {
   subscribe: (listener: () => void) => () => boolean;
 
   addMany: (
     payload: Lesson<
       ILessonMetadataMapInterface,
+      IBookMetadataMapInterface,
       IStageGroupMetadataMapInterface,
-      IStageMetadataMapInterface
+      IStageMetadataMapInterface,
+      IProcedureMetadataMapInterface
     >[]
   ) => Promise<
     Lesson<
       ILessonMetadataMapInterface,
+      IBookMetadataMapInterface,
       IStageGroupMetadataMapInterface,
-      IStageMetadataMapInterface
+      IStageMetadataMapInterface,
+      IProcedureMetadataMapInterface
     >[]
   >;
 
   add: (
     payload: Lesson<
       ILessonMetadataMapInterface,
+      IBookMetadataMapInterface,
       IStageGroupMetadataMapInterface,
-      IStageMetadataMapInterface
+      IStageMetadataMapInterface,
+      IProcedureMetadataMapInterface
     >
   ) => Promise<
     Lesson<
       ILessonMetadataMapInterface,
+      IBookMetadataMapInterface,
       IStageGroupMetadataMapInterface,
-      IStageMetadataMapInterface
+      IStageMetadataMapInterface,
+      IProcedureMetadataMapInterface
     >
   >;
 
   getAll: () => Promise<
     Lesson<
       ILessonMetadataMapInterface,
+      IBookMetadataMapInterface,
       IStageGroupMetadataMapInterface,
-      IStageMetadataMapInterface
+      IStageMetadataMapInterface,
+      IProcedureMetadataMapInterface
     >[]
   >;
 
@@ -53,8 +70,10 @@ export interface LessonRepositoryInterface<
   ) => Promise<
     | Lesson<
         ILessonMetadataMapInterface,
+        IBookMetadataMapInterface,
         IStageGroupMetadataMapInterface,
-        IStageMetadataMapInterface
+        IStageMetadataMapInterface,
+        IProcedureMetadataMapInterface
       >
     | undefined
   >;
@@ -64,15 +83,19 @@ export interface LessonRepositoryInterface<
     payload: Partial<
       Lesson<
         ILessonMetadataMapInterface,
+        IBookMetadataMapInterface,
         IStageGroupMetadataMapInterface,
-        IStageMetadataMapInterface
+        IStageMetadataMapInterface,
+        IProcedureMetadataMapInterface
       >
     >
   ) => Promise<
     | Lesson<
         ILessonMetadataMapInterface,
+        IBookMetadataMapInterface,
         IStageGroupMetadataMapInterface,
-        IStageMetadataMapInterface
+        IStageMetadataMapInterface,
+        IProcedureMetadataMapInterface
       >
     | undefined
   >;

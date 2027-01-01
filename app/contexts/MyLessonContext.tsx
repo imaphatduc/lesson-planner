@@ -5,8 +5,7 @@ import { LessonRepository } from "~/adapters/repositories";
 import {
   BookMetadataService,
   LessonService,
-  StageGroupMetadataService,
-  StageMetadataService,
+  ProcedureMetadataService,
 } from "~/services";
 
 ///
@@ -24,18 +23,17 @@ import type {
   ILesson,
   ILessonRepository,
   ILessonService,
-  IStageGroupMetadataService,
-  IStageMetadataService,
+  IBookMetadataService,
+  IProcedureMetadataService,
 } from "~/utils/lib";
 
 interface MyLessonContextValue {
   darkMode: boolean;
   setDarkMode: (d: boolean) => void;
-  bookMetadataService: BookMetadataService;
+  bookMetadataService: IBookMetadataService;
+  procedureMetadataService: IProcedureMetadataService;
   lessonRepository: ILessonRepository;
   lessonService: ILessonService;
-  stageGroupMetadataService: IStageGroupMetadataService;
-  stageMetadataService: IStageMetadataService;
   myLessons: ILesson[];
 }
 
@@ -52,18 +50,14 @@ export const MyLessonProvider = ({ children }: PropsWithChildren) => {
 
   const bookMetadataService = new BookMetadataService();
 
+  const procedureMetadataService = new ProcedureMetadataService();
+
   const lessonRepository: ILessonRepository = useMemo(
     () => new LessonRepository(db.MyLessons),
     []
   );
 
   const lessonService: ILessonService = new LessonService(lessonRepository);
-
-  const stageGroupMetadataService: IStageGroupMetadataService =
-    new StageGroupMetadataService();
-
-  const stageMetadataService: IStageMetadataService =
-    new StageMetadataService();
 
   const { state: myLessons, isLoading } = useQuery(lessonRepository, () =>
     lessonService.getAllLessons()
@@ -92,10 +86,9 @@ export const MyLessonProvider = ({ children }: PropsWithChildren) => {
         darkMode,
         setDarkMode,
         bookMetadataService,
+        procedureMetadataService,
         lessonRepository,
         lessonService,
-        stageGroupMetadataService,
-        stageMetadataService,
         myLessons,
       }}
     >

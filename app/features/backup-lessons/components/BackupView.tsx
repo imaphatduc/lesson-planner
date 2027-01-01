@@ -1,10 +1,11 @@
 import { use } from "react";
 
+import { bookMetadataMap } from "resources/books";
+
 import { MyLessonContext } from "~/contexts";
 
 import { backup, importBackup } from "../api";
 
-import { bookMetadataMap } from "~/models";
 import { FileUploader } from "~/utils/components";
 
 const BackupView = () => {

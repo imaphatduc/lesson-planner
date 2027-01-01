@@ -4,20 +4,16 @@ import { DndContext, type DragEndEvent } from "@dnd-kit/core";
 
 //
 
+import { procedureMetadataMap } from "resources/procedures";
+
 import { LessonContext, MyLessonContext } from "~/contexts";
 
 import { TabView } from "~/adapters/components";
 
-import {
-  stageGroupMetadataMap,
-  stageGroupNames,
-  stageMetadataMap,
-} from "~/utils/lib";
-
 import StageGroupSection from "./StageGroupSection";
 
 const PlanningStepTwo = () => {
-  const { stageMetadataService } = use(MyLessonContext);
+  const { procedureMetadataService } = use(MyLessonContext);
 
   const {
     lesson,
@@ -25,6 +21,14 @@ const PlanningStepTwo = () => {
     targetLanguageItemService,
     currentTargetLanguageItem,
   } = use(LessonContext);
+
+  const procedureCode = lesson.procedureCode;
+
+  const stageGroupMetadataMap =
+    procedureMetadataMap[procedureCode].stageGroupMetadataMap;
+  const stageGroupNames = Object.keys(stageGroupMetadataMap);
+
+  const stageMetadataMap = procedureMetadataMap[procedureCode].stageMetadataMap;
 
   const handleDragEnd = async (e: DragEndEvent) => {
     const { active, over } = e;
@@ -37,12 +41,11 @@ const PlanningStepTwo = () => {
 
     if (overData && typeof taskId === "number") {
       await taskService.moveTaskIntoStage(
-        lesson.id,
+        lesson,
         currentTargetLanguageItem.id,
         taskId,
-        stageGroupMetadataMap,
-        stageMetadataMap,
-        stageMetadataService,
+        procedureMetadataMap,
+        procedureMetadataService,
         overData
       );
     }
@@ -53,7 +56,7 @@ const PlanningStepTwo = () => {
       <div className="space-y-5">
         <StageGroupSection
           stageGroupName="Lead-in"
-          stageGroupMetadata={stageGroupMetadataMap["Lead-in"]}
+          procedureCode={procedureCode}
         />
 
         <div className="border border-neutral-600 pb-5 shadow-2xl p-3 rounded-2xl">
@@ -76,9 +79,7 @@ const PlanningStepTwo = () => {
                       <StageGroupSection
                         key={stageGroupName}
                         stageGroupName={stageGroupName}
-                        stageGroupMetadata={
-                          stageGroupMetadataMap[stageGroupName]
-                        }
+                        procedureCode={procedureCode}
                       />
                     ))}
               </div>
@@ -88,7 +89,7 @@ const PlanningStepTwo = () => {
 
         <StageGroupSection
           stageGroupName="Production"
-          stageGroupMetadata={stageGroupMetadataMap["Production"]}
+          procedureCode={procedureCode}
         />
       </div>
     </DndContext>

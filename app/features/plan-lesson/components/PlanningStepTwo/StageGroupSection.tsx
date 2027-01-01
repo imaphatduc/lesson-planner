@@ -1,24 +1,29 @@
 import { use } from "react";
 
-import { MyLessonContext } from "~/contexts";
+import { procedureMetadataMap } from "resources/procedures";
 
-import type { IStageGroupMetadata, IStageGroupName } from "~/utils/lib";
-import { stageMetadataMap } from "~/utils/lib";
+import { MyLessonContext } from "~/contexts";
 
 import StageDropSlot from "./StageDropSlot";
 import TaskDragItemsSection from "./TaskDragItemsSection";
 
 interface Props {
-  stageGroupName: IStageGroupName;
-  stageGroupMetadata: IStageGroupMetadata;
+  stageGroupName: string;
+  procedureCode: string;
 }
 
-const StageGroupSection = ({ stageGroupName, stageGroupMetadata }: Props) => {
-  const { stageGroupMetadataService } = use(MyLessonContext);
+const StageGroupSection = ({ stageGroupName, procedureCode }: Props) => {
+  const { procedureMetadataService } = use(MyLessonContext);
+
+  const stageGroupMetadataMap =
+    procedureMetadataMap[procedureCode].stageGroupMetadataMap;
+
+  const stageGroupMetadata = stageGroupMetadataMap[stageGroupName];
 
   const stageNamesInStageGroup =
-    stageGroupMetadataService.pickStageNamesInStageGroup(
-      stageMetadataMap,
+    procedureMetadataService.pickStageNamesInStageGroup(
+      procedureMetadataMap,
+      procedureCode,
       stageGroupName
     );
 

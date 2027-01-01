@@ -7,26 +7,36 @@ import type {
   Lesson,
   LessonObjectives,
   BookMetadataMapInterface,
+  ProcedureMetadataMapInterface,
 } from "~/models";
 
 import { v4 as uuid } from "uuid";
 
 export class LessonService<
   ILessonMetadataMapInterface extends LessonMetadataMapInterface,
+  IBookMetadataMapInterface extends BookMetadataMapInterface<ILessonMetadataMapInterface>,
   IStageGroupMetadataMapInterface extends StageGroupMetadataMapInterface,
-  IStageMetadataMapInterface extends StageMetadataMapInterface<IStageGroupMetadataMapInterface>
+  IStageMetadataMapInterface extends StageMetadataMapInterface<IStageGroupMetadataMapInterface>,
+  IProcedureMetadataMapInterface extends ProcedureMetadataMapInterface<
+    IStageGroupMetadataMapInterface,
+    IStageMetadataMapInterface
+  >
 > {
   private lessonRepository: LessonRepositoryInterface<
     ILessonMetadataMapInterface,
+    IBookMetadataMapInterface,
     IStageGroupMetadataMapInterface,
-    IStageMetadataMapInterface
+    IStageMetadataMapInterface,
+    IProcedureMetadataMapInterface
   >;
 
   constructor(
     lessonRepository: LessonRepositoryInterface<
       ILessonMetadataMapInterface,
+      IBookMetadataMapInterface,
       IStageGroupMetadataMapInterface,
-      IStageMetadataMapInterface
+      IStageMetadataMapInterface,
+      IProcedureMetadataMapInterface
     >
   ) {
     this.lessonRepository = lessonRepository;
@@ -37,11 +47,13 @@ export class LessonService<
   //
 
   async addManyLesson(
-    bookMetadataMap: BookMetadataMapInterface,
+    bookMetadataMap: IBookMetadataMapInterface,
     payload: Lesson<
       ILessonMetadataMapInterface,
+      IBookMetadataMapInterface,
       IStageGroupMetadataMapInterface,
-      IStageMetadataMapInterface
+      IStageMetadataMapInterface,
+      IProcedureMetadataMapInterface
     >[]
   ) {
     const lessons = await this.lessonRepository.getAll();
@@ -68,11 +80,13 @@ export class LessonService<
   }
 
   async addLesson(
-    bookMetadataMap: BookMetadataMapInterface,
+    bookMetadataMap: IBookMetadataMapInterface,
     payload: Lesson<
       ILessonMetadataMapInterface,
+      IBookMetadataMapInterface,
       IStageGroupMetadataMapInterface,
-      IStageMetadataMapInterface
+      IStageMetadataMapInterface,
+      IProcedureMetadataMapInterface
     >
   ) {
     const lessons = await this.lessonRepository.getAll();
@@ -100,17 +114,22 @@ export class LessonService<
   }
 
   getLessonLabel(
-    bookMetadataMap: BookMetadataMapInterface,
+    bookMetadataMap: IBookMetadataMapInterface,
     lesson: Lesson<
       ILessonMetadataMapInterface,
+      IBookMetadataMapInterface,
       IStageGroupMetadataMapInterface,
-      IStageMetadataMapInterface
+      IStageMetadataMapInterface,
+      IProcedureMetadataMapInterface
     >
   ) {
-    const lessonMetadataMap = bookMetadataMap[lesson.book].lessonMetadataMap;
+    const lessonMetadataMap: LessonMetadataMapInterface =
+      bookMetadataMap[lesson.bookCode].lessonMetadataMap;
     const lessonMetadata = lessonMetadataMap[lesson.code];
 
-    return `${lesson.grade}-${lesson.book}-${lesson.unit}-${lesson.code}-${lessonMetadata.field}`;
+    return `${lesson.grade}-${lesson.bookCode.toString()}-${lesson.unit}-${
+      lesson.code
+    }-${lessonMetadata.field}`;
   }
 
   //
@@ -122,8 +141,10 @@ export class LessonService<
     payload: Partial<
       Lesson<
         ILessonMetadataMapInterface,
+        IBookMetadataMapInterface,
         IStageGroupMetadataMapInterface,
-        IStageMetadataMapInterface
+        IStageMetadataMapInterface,
+        IProcedureMetadataMapInterface
       >
     >
   ) {
@@ -165,16 +186,20 @@ export class LessonService<
   //
 
   private __areSameLessons(
-    bookMetadataMap: BookMetadataMapInterface,
+    bookMetadataMap: IBookMetadataMapInterface,
     lessonA: Lesson<
       ILessonMetadataMapInterface,
+      IBookMetadataMapInterface,
       IStageGroupMetadataMapInterface,
-      IStageMetadataMapInterface
+      IStageMetadataMapInterface,
+      IProcedureMetadataMapInterface
     >,
     lessonB: Lesson<
       ILessonMetadataMapInterface,
+      IBookMetadataMapInterface,
       IStageGroupMetadataMapInterface,
-      IStageMetadataMapInterface
+      IStageMetadataMapInterface,
+      IProcedureMetadataMapInterface
     >
   ) {
     return (

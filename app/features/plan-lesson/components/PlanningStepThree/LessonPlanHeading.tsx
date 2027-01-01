@@ -3,9 +3,9 @@ import { use } from "react";
 
 //
 
-import { LessonContext } from "~/contexts";
+import { bookMetadataMap } from "resources/books";
 
-import { lessonMetadataMap } from "~/utils/lib";
+import { LessonContext } from "~/contexts";
 
 interface Props {
   ref?: RefObject<HTMLDivElement | null>;
@@ -13,6 +13,8 @@ interface Props {
 
 const LessonPlanHeading = ({ ref }: Props) => {
   const { lesson } = use(LessonContext);
+
+  const lessonMetadataMap = bookMetadataMap[lesson.bookCode].lessonMetadataMap;
 
   return (
     <div ref={ref} className="w-full text-center pb-5">

@@ -2,14 +2,12 @@ import { LessonService } from "./LessonService";
 import { TargetLanguageItemService } from "./TargetLanguageItemService";
 import { TaskService } from "./TaskService";
 import { BookMetadataService } from "./BookMetadataService";
-import { StageGroupMetadataService } from "./StageGroupMetadataService";
-import { StageMetadataService } from "./StageMetadataService";
+import { ProcedureMetadataService } from "./ProcedureMetadataService";
 
 export {
   LessonService,
   TargetLanguageItemService,
   TaskService,
   BookMetadataService,
-  StageGroupMetadataService,
-  StageMetadataService,
+  ProcedureMetadataService,
 };

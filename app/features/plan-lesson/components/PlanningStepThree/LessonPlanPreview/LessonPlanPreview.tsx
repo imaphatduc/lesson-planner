@@ -4,11 +4,11 @@ import { jsPDF } from "jspdf";
 
 //
 
+import { bookMetadataMap } from "resources/books";
+
 import { LessonContext, MyLessonContext } from "~/contexts";
 
 import { XButton } from "~/adapters/components";
-
-import { lessonMetadataMap } from "~/utils/lib";
 
 //
 
@@ -30,7 +30,7 @@ const LessonPlanPreview = () => {
   const { isPreviewingLesson, lesson, toggleLessonPreview } =
     use(LessonContext);
 
-  const lessonLabel = lessonService.getLessonLabel(lessonMetadataMap, lesson);
+  const lessonLabel = lessonService.getLessonLabel(bookMetadataMap, lesson);
 
   const pdfRef = useRef<HTMLDivElement>(null);
 

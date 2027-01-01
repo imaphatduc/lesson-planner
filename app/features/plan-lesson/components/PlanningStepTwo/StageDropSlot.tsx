@@ -2,19 +2,19 @@ import { use } from "react";
 
 //
 
+import { procedureMetadataMap } from "resources/procedures";
+
 import { LessonContext, MyLessonContext } from "~/contexts";
 
 import { DragItem, DropSlot, XButton } from "~/adapters/components";
 
-import type { IStageName } from "~/utils/lib";
-import { stageGroupMetadataMap, stageMetadataMap } from "~/utils/lib";
-
 interface Props {
-  stageName: IStageName;
+  stageName: string;
 }
 
 const StageDropSlot = ({ stageName }: Props) => {
-  const { stageMetadataService } = use(MyLessonContext);
+  const { procedureMetadataService } = use(MyLessonContext);
+
   const { lesson, currentTargetLanguageItem, taskService } = use(LessonContext);
 
   if (!currentTargetLanguageItem) return;
@@ -27,12 +27,11 @@ const StageDropSlot = ({ stageName }: Props) => {
 
   const handleButtonClick = async (taskId: number) => {
     await taskService.moveTaskOutOfStage(
-      lesson.id,
+      lesson,
       currentTargetLanguageItem.id,
       taskId,
-      stageGroupMetadataMap,
-      stageMetadataMap,
-      stageMetadataService,
+      procedureMetadataMap,
+      procedureMetadataService,
       stageName
     );
   };

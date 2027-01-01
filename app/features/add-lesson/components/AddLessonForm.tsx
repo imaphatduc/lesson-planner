@@ -6,13 +6,14 @@ import { useLocalStorage } from "usehooks-ts";
 
 ///
 
+import { bookMetadataMap } from "resources/books";
+
 import {
   FormWrapper,
   HorizontalPanelGroupWrapper,
   PanelWrapper,
 } from "~/adapters/components";
 
-import { bookMetadataMap } from "~/models";
 import { MyLessonContext } from "~/contexts";
 
 import type { ILesson } from "~/utils/lib";

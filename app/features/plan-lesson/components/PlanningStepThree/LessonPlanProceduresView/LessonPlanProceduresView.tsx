@@ -6,10 +6,11 @@ import { DndContext } from "@dnd-kit/core";
 
 //
 
-import { LessonContext, MyLessonContext } from "~/contexts";
+import { procedureMetadataMap } from "resources/procedures";
 
-import type { IProcedure, IStageGroupName, IStageName } from "~/utils/lib";
-import { stageGroupMetadataMap, stageMetadataMap } from "~/utils/lib";
+import type { TaskProcedureInterface } from "~/models";
+
+import { LessonContext, MyLessonContext } from "~/contexts";
 
 import LessonPlanProceduresColumnTemplate from "./LessonPlanProceduresColumnTemplate";
 import PreStageGroupSectionList from "./PreStageGroupSectionList";
@@ -21,22 +22,19 @@ interface Props {
 }
 
 const LessonPlanProceduresView = ({ ref }: Props) => {
-  const { stageGroupMetadataService, stageMetadataService } =
-    use(MyLessonContext);
+  const { procedureMetadataService } = use(MyLessonContext);
 
   const { lesson, isPreviewingLesson, taskService } = use(LessonContext);
 
   const isStageGroupSectionVisible = (
-    stageGroupName: IStageGroupName,
+    stageGroupName: string,
     targetLanguageItemId: number
   ) => {
     const tasksInStageGroup = taskService.pickAllTasksInStageGroup(
       lesson,
       targetLanguageItemId,
-      stageGroupMetadataMap,
-      stageGroupMetadataService,
-      stageMetadataMap,
-      stageMetadataService,
+      procedureMetadataMap,
+      procedureMetadataService,
       stageGroupName
     );
 
@@ -51,15 +49,15 @@ const LessonPlanProceduresView = ({ ref }: Props) => {
 
     const pendingProcedure = active.data.current as
       | {
-          stageName: IStageName;
+          stageName: string;
           taskId: number;
-          procedure: IProcedure;
+          procedure: TaskProcedureInterface;
         }
       | undefined;
 
     const targetProcedureSlot = over?.data.current as
       | {
-          stageName: IStageName;
+          stageName: string;
           taskId: number;
           procedureId?: number;
         }
@@ -80,13 +78,14 @@ const LessonPlanProceduresView = ({ ref }: Props) => {
         <LessonPlanProceduresColumnTemplate />
 
         <tbody>
-          <PreStageGroupSectionList />
+          <PreStageGroupSectionList lesson={lesson} />
 
           <WhileStageGroupSectionList
+            lesson={lesson}
             isStageGroupSectionVisible={isStageGroupSectionVisible}
           />
 
-          <PostStageGroupSectionList />
+          <PostStageGroupSectionList lesson={lesson} />
 
           <tr className="border-b"></tr>
         </tbody>

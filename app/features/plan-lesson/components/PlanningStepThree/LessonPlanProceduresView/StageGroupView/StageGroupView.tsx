@@ -2,14 +2,11 @@ import { use } from "react";
 
 //
 
+import { procedureMetadataMap } from "resources/procedures";
+
 import { LessonContext, MyLessonContext } from "~/contexts";
 
-import type {
-  IStageGroupName,
-  IStageName,
-  ITargetLanguageItem,
-} from "~/utils/lib";
-import { stageGroupMetadataMap, stageMetadataMap } from "~/utils/lib";
+import type { ITargetLanguageItem } from "~/utils/lib";
 
 import type { ITaskWithStageInStageGroup } from "../../../../types";
 
@@ -17,35 +14,43 @@ import StageGroupMetadataView from "./StageGroupMetadataView";
 import StageListView from "./StageListView";
 
 interface Props {
-  stageGroupName: IStageGroupName;
+  stageGroupName: string;
   targetLanguageItem?: ITargetLanguageItem;
 }
 
 const StageGroupView = ({ stageGroupName, targetLanguageItem }: Props) => {
-  const { stageGroupMetadataService, stageMetadataService } =
-    use(MyLessonContext);
+  const { procedureMetadataService } = use(MyLessonContext);
 
   const { lesson } = use(LessonContext);
+
+  const { procedureCode } = lesson;
+
+  const stageGroupMetadataMap =
+    procedureMetadataMap[procedureCode].stageGroupMetadataMap;
 
   const stageGroupMetadata = stageGroupMetadataMap[stageGroupName];
 
   const stageNamesInStageGroup =
-    stageGroupMetadataService.pickStageNamesInStageGroup(
-      stageMetadataMap,
+    procedureMetadataService.pickStageNamesInStageGroup(
+      procedureMetadataMap,
+      procedureCode,
       stageGroupName
     );
 
-  const isStageInStageGroup = (stageName: IStageName) => {
+  const isStageInStageGroup = (stageName: string) => {
     return (
-      stageMetadataService.pickStageMetadataByName(stageMetadataMap, stageName)
-        .groupName === stageGroupName
+      procedureMetadataService.pickStageMetadataByName(
+        procedureMetadataMap,
+        procedureCode,
+        stageName
+      ).groupName === stageGroupName
     );
   };
 
   const tasksWithStageInStageGroup: ITaskWithStageInStageGroup[] = lesson.tasks
     .map((task) => {
       const stage = task.stages.find((stage) =>
-        isStageInStageGroup(stage.name)
+        isStageInStageGroup(stage.name as string)
       );
 
       if (stage) {

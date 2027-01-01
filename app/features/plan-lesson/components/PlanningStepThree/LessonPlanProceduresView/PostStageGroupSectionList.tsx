@@ -1,11 +1,21 @@
-import type { IStageGroupName } from "~/utils/lib";
-import { stageGroupMetadataMap, stageGroupNames } from "~/utils/lib";
+import type { ILesson } from "~/utils/lib";
+
+import { procedureMetadataMap } from "resources/procedures";
 
 import { StageGroupView } from "./StageGroupView";
 
-interface Props {}
+interface Props {
+  lesson: ILesson;
+}
 
-const PostStageGroupSectionList = ({}: Props) => {
+const PostStageGroupSectionList = ({ lesson }: Props) => {
+  const { procedureCode } = lesson;
+
+  const stageGroupMetadataMap =
+    procedureMetadataMap[procedureCode].stageGroupMetadataMap;
+
+  const stageGroupNames = Object.keys(stageGroupMetadataMap);
+
   return (
     <>
       {stageGroupNames.map(

@@ -1,5 +1,5 @@
 import type {
-  LessonMetadataMapInterface,
+  BookMetadataInterface,
   StageGroupMetadataMapInterface,
   StageMetadataMapInterface,
 } from "~/models";
@@ -7,7 +7,7 @@ import type {
 import type { TargetLanguageItemService } from "~/services";
 
 export type ITargetLanguageItemService = TargetLanguageItemService<
-  LessonMetadataMapInterface,
+  BookMetadataInterface["lessonMetadataMap"],
   StageGroupMetadataMapInterface,
   StageMetadataMapInterface<StageGroupMetadataMapInterface>
 >;

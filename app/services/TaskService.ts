@@ -1,8 +1,6 @@
 import type { LessonService } from "./LessonService";
 
-import type { StageGroupMetadataService } from "./StageGroupMetadataService";
-
-import type { StageMetadataService } from "./StageMetadataService";
+import type { ProcedureMetadataService } from "./ProcedureMetadataService";
 
 import type {
   Lesson,
@@ -12,25 +10,36 @@ import type {
   TaskProcedureInterface,
   TaskStageInterface,
   TaskStageGroupInterface,
+  ProcedureMetadataMapInterface,
+  BookMetadataMapInterface,
 } from "~/models";
 import { Task } from "~/models";
 
 export class TaskService<
-  ILessonMetadataInterface extends LessonMetadataMapInterface,
+  ILessonMetadataMapInterface extends LessonMetadataMapInterface,
+  IBookMetadataMapInterface extends BookMetadataMapInterface<ILessonMetadataMapInterface>,
   IStageGroupMetadataMapInterface extends StageGroupMetadataMapInterface,
-  IStageMetadataMapInterface extends StageMetadataMapInterface<IStageGroupMetadataMapInterface>
-> {
-  private lessonService: LessonService<
-    ILessonMetadataInterface,
+  IStageMetadataMapInterface extends StageMetadataMapInterface<IStageGroupMetadataMapInterface>,
+  IProcedureMetadataMapInterface extends ProcedureMetadataMapInterface<
     IStageGroupMetadataMapInterface,
     IStageMetadataMapInterface
+  >
+> {
+  private lessonService: LessonService<
+    ILessonMetadataMapInterface,
+    IBookMetadataMapInterface,
+    IStageGroupMetadataMapInterface,
+    IStageMetadataMapInterface,
+    IProcedureMetadataMapInterface
   >;
 
   constructor(
     lessonService: LessonService<
-      ILessonMetadataInterface,
+      ILessonMetadataMapInterface,
+      IBookMetadataMapInterface,
       IStageGroupMetadataMapInterface,
-      IStageMetadataMapInterface
+      IStageMetadataMapInterface,
+      IProcedureMetadataMapInterface
     >
   ) {
     this.lessonService = lessonService;
@@ -42,35 +51,34 @@ export class TaskService<
 
   pickAllTasksInStageGroup(
     lesson: Lesson<
-      ILessonMetadataInterface,
+      ILessonMetadataMapInterface,
+      IBookMetadataMapInterface,
       IStageGroupMetadataMapInterface,
-      IStageMetadataMapInterface
+      IStageMetadataMapInterface,
+      IProcedureMetadataMapInterface
     >,
     targetLanguageItemId: number,
 
-    stageGroupMetadataMap: IStageGroupMetadataMapInterface,
-    stageGroupMetadataService: StageGroupMetadataService<
+    procedureMetadataMap: IProcedureMetadataMapInterface,
+    procedureMetadataService: ProcedureMetadataService<
       IStageGroupMetadataMapInterface,
-      IStageMetadataMapInterface
-    >,
-    stageMetadataMap: IStageMetadataMapInterface,
-
-    stageMetadataService: StageMetadataService<
-      IStageGroupMetadataMapInterface,
-      IStageMetadataMapInterface
+      IStageMetadataMapInterface,
+      IProcedureMetadataMapInterface
     >,
 
     stageGroupName: keyof IStageGroupMetadataMapInterface
   ) {
-    const { currentStep, tasks } = lesson;
+    const { currentStep, tasks, procedureCode } = lesson;
 
     if (currentStep >= 2) {
       const filteredTasks = tasks.filter((task) =>
         task.stages.some((stage) => {
-          const stageMetadata = stageMetadataService.pickStageMetadataByName(
-            stageMetadataMap,
-            stage.name
-          );
+          const stageMetadata =
+            procedureMetadataService.pickStageMetadataByName(
+              procedureMetadataMap,
+              procedureCode,
+              stage.name
+            );
 
           if (!stageMetadata) return;
 
@@ -87,9 +95,10 @@ export class TaskService<
     const filteredTasks = tasks.filter((task) =>
       task.stageGroups.some((group) => {
         const stageGroupMetadata =
-          stageGroupMetadataService.pickStageGroupMetadataByName(
-            stageGroupMetadataMap,
-            group.name
+          procedureMetadataService.pickStageGroupMetadataByName(
+            procedureMetadataMap,
+            procedureCode,
+            group.name.toString()
           );
 
         if (!stageGroupMetadata) return;
@@ -108,9 +117,11 @@ export class TaskService<
 
   pickAllTasksSuitableForStageGroup(
     lesson: Lesson<
-      ILessonMetadataInterface,
+      ILessonMetadataMapInterface,
+      IBookMetadataMapInterface,
       IStageGroupMetadataMapInterface,
-      IStageMetadataMapInterface
+      IStageMetadataMapInterface,
+      IProcedureMetadataMapInterface
     >,
     targetLanguageItemId: number
   ) {
@@ -125,9 +136,11 @@ export class TaskService<
 
   pickAllTasksInStage(
     lesson: Lesson<
-      ILessonMetadataInterface,
+      ILessonMetadataMapInterface,
+      IBookMetadataMapInterface,
       IStageGroupMetadataMapInterface,
-      IStageMetadataMapInterface
+      IStageMetadataMapInterface,
+      IProcedureMetadataMapInterface
     >,
     targetLanguageItemId: number,
 
@@ -211,30 +224,40 @@ export class TaskService<
   }
 
   async moveTaskIntoStage(
-    lessonId: string,
+    lesson: Lesson<
+      ILessonMetadataMapInterface,
+      IBookMetadataMapInterface,
+      IStageGroupMetadataMapInterface,
+      IStageMetadataMapInterface,
+      IProcedureMetadataMapInterface
+    >,
     targetLanguageItemId: number,
     taskId: number,
 
-    stageGroupMetadataMap: IStageGroupMetadataMapInterface,
-
-    stageMetadataMap: IStageMetadataMapInterface,
-    stageMetadataService: StageMetadataService<
+    procedureMetadataMap: IProcedureMetadataMapInterface,
+    procedureMetadataService: ProcedureMetadataService<
       IStageGroupMetadataMapInterface,
-      IStageMetadataMapInterface
+      IStageMetadataMapInterface,
+      IProcedureMetadataMapInterface
     >,
+
     stageName: keyof IStageMetadataMapInterface
   ) {
+    const { id: lessonId, procedureCode } = lesson;
+
     const task = await this.getTaskById(lessonId, taskId);
     if (!task) return;
 
-    const stageMetadata = stageMetadataService.pickStageMetadataByName(
-      stageMetadataMap,
+    const stageMetadata = procedureMetadataService.pickStageMetadataByName(
+      procedureMetadataMap,
+      procedureCode,
       stageName
     );
     if (!stageMetadata) return;
 
-    const stageGroupMetadata = stageMetadataService.pickStageGroupMetadata(
-      stageGroupMetadataMap,
+    const stageGroupMetadata = procedureMetadataService.pickStageGroupMetadata(
+      procedureMetadataMap,
+      procedureCode,
       stageMetadata
     );
     if (!stageGroupMetadata) return;
@@ -280,27 +303,42 @@ export class TaskService<
   }
 
   async moveTaskOutOfStage(
-    lessonId: string,
+    lesson: Lesson<
+      ILessonMetadataMapInterface,
+      IBookMetadataMapInterface,
+      IStageGroupMetadataMapInterface,
+      IStageMetadataMapInterface,
+      IProcedureMetadataMapInterface
+    >,
     targetLanguageItemId: number,
     taskId: number,
 
-    stageGroupMetadataMap: IStageGroupMetadataMapInterface,
-
-    stageMetadataMap: IStageMetadataMapInterface,
-    stageMetadataService: StageMetadataService<
+    procedureMetadataMap: IProcedureMetadataMapInterface,
+    procedureMetadataService: ProcedureMetadataService<
       IStageGroupMetadataMapInterface,
-      IStageMetadataMapInterface
+      IStageMetadataMapInterface,
+      IProcedureMetadataMapInterface
     >,
+
     stageName: keyof IStageMetadataMapInterface
   ) {
-    const stageMetadata = stageMetadataService.pickStageMetadataByName(
-      stageMetadataMap,
+    const { id: lessonId, procedureCode } = lesson;
+
+    const stageGroupMetadataMap =
+      procedureMetadataMap[procedureCode].stageGroupMetadataMap;
+    const stageMetadataMap =
+      procedureMetadataMap[procedureCode].stageMetadataMap;
+
+    const stageMetadata = procedureMetadataService.pickStageMetadataByName(
+      procedureMetadataMap,
+      procedureCode,
       stageName
     );
     if (!stageMetadata) return;
 
-    const stageGroupMetadata = stageMetadataService.pickStageGroupMetadata(
-      stageGroupMetadataMap,
+    const stageGroupMetadata = procedureMetadataService.pickStageGroupMetadata(
+      procedureMetadataMap,
+      procedureCode,
       stageMetadata
     );
     if (!stageGroupMetadata) return;

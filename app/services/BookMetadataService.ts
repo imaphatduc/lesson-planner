@@ -1,17 +1,23 @@
-import type { BookMetadataMapInterface } from "~/models/Book";
+import type {
+  BookMetadataMapInterface,
+  LessonMetadataMapInterface,
+} from "~/models";
 
-export class BookMetadataService {
+export class BookMetadataService<
+  ILessonMetadataMapInterface extends LessonMetadataMapInterface,
+  IBookMetadataMapInterface extends BookMetadataMapInterface<ILessonMetadataMapInterface>
+> {
   pickLessonMetadataByBookCode(
-    bookMetadataMap: BookMetadataMapInterface,
-    bookCode: keyof BookMetadataMapInterface
+    bookMetadataMap: IBookMetadataMapInterface,
+    bookCode: keyof IBookMetadataMapInterface
   ) {
     const lessonMetadataMap = bookMetadataMap[bookCode].lessonMetadataMap;
     return lessonMetadataMap;
   }
 
   pickLessonCodesInBookMetadata(
-    bookMetadataMap: BookMetadataMapInterface,
-    bookCode: keyof BookMetadataMapInterface
+    bookMetadataMap: IBookMetadataMapInterface,
+    bookCode: keyof IBookMetadataMapInterface
   ) {
     const lessonMetadataMap = bookMetadataMap[bookCode].lessonMetadataMap;
     const lessonCodes = Object.keys(lessonMetadataMap);

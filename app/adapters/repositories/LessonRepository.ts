@@ -7,7 +7,9 @@ import type {
 import type { LessonRepositoryInterface } from "~/ports/repositories";
 
 import type {
+  BookMetadataMapInterface,
   LessonMetadataMapInterface,
+  ProcedureMetadataMapInterface,
   StageGroupMetadataMapInterface,
   StageMetadataMapInterface,
 } from "~/models";
@@ -18,13 +20,20 @@ import type { DatabaseTable } from "../lib";
 
 export class LessonRepository<
   ILessonMetadataMapInterface extends LessonMetadataMapInterface,
+  IBookMetadataMapInterface extends BookMetadataMapInterface<ILessonMetadataMapInterface>,
   IStageGroupMetadataMapInterface extends StageGroupMetadataMapInterface,
-  IStageMetadataMapInterface extends StageMetadataMapInterface<IStageGroupMetadataMapInterface>
+  IStageMetadataMapInterface extends StageMetadataMapInterface<IStageGroupMetadataMapInterface>,
+  IProcedureMetadataMapInterface extends ProcedureMetadataMapInterface<
+    IStageGroupMetadataMapInterface,
+    IStageMetadataMapInterface
+  >
 > implements
     LessonRepositoryInterface<
       ILessonMetadataMapInterface,
+      IBookMetadataMapInterface,
       IStageGroupMetadataMapInterface,
-      IStageMetadataMapInterface
+      IStageMetadataMapInterface,
+      IProcedureMetadataMapInterface
     >
 {
   lessonTable: DatabaseTable<LessonSchema>;
@@ -40,8 +49,10 @@ export class LessonRepository<
   async addMany(
     payload: Lesson<
       ILessonMetadataMapInterface,
+      IBookMetadataMapInterface,
       IStageGroupMetadataMapInterface,
-      IStageMetadataMapInterface
+      IStageMetadataMapInterface,
+      IProcedureMetadataMapInterface
     >[]
   ) {
     await this.lessonTable.addMany(payload);
@@ -51,8 +62,10 @@ export class LessonRepository<
   async add(
     payload: Lesson<
       ILessonMetadataMapInterface,
+      IBookMetadataMapInterface,
       IStageGroupMetadataMapInterface,
-      IStageMetadataMapInterface
+      IStageMetadataMapInterface,
+      IProcedureMetadataMapInterface
     >
   ) {
     await this.lessonTable.add(payload);
@@ -81,8 +94,10 @@ export class LessonRepository<
     payload: Partial<
       Lesson<
         ILessonMetadataMapInterface,
+        IBookMetadataMapInterface,
         IStageGroupMetadataMapInterface,
-        IStageMetadataMapInterface
+        IStageMetadataMapInterface,
+        IProcedureMetadataMapInterface
       >
     >
   ) {
@@ -101,14 +116,23 @@ export class LessonRepository<
   private __buildLesson(lesson: LessonSchema) {
     return new Lesson<
       ILessonMetadataMapInterface,
+      IBookMetadataMapInterface,
       IStageGroupMetadataMapInterface,
-      IStageMetadataMapInterface
+      IStageMetadataMapInterface,
+      IProcedureMetadataMapInterface
     >({
       id: lesson.id,
       name: lesson.name,
       code: lesson.code as Extract<keyof ILessonMetadataMapInterface, string>,
       objectives: lesson.objectives,
-      book: lesson.book,
+      bookCode: lesson.bookCode as Extract<
+        keyof IBookMetadataMapInterface,
+        string
+      >,
+      procedureCode: lesson.procedureCode as Extract<
+        keyof IProcedureMetadataMapInterface,
+        string
+      >,
       grade: lesson.grade,
       unit: lesson.unit,
       unitName: lesson.unitName,

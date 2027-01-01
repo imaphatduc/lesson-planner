@@ -1,6 +1,6 @@
-import type { ILesson } from "~/utils/lib";
-import { bookMetadataMap } from "~/models";
+import { bookMetadataMap } from "resources/books";
 
+import type { ILesson } from "~/utils/lib";
 import { Input, QuestionLayout, Selection } from "~/utils/components";
 
 interface Props {
@@ -9,16 +9,12 @@ interface Props {
 }
 
 const AddLessonView = ({ pendingLesson, updatePendingLesson }: Props) => {
-  const bookCodes = Object.keys(bookMetadataMap) as Array<
-    keyof typeof bookMetadataMap
-  >;
+  const bookCodes = Object.keys(bookMetadataMap);
 
   const lessonMetadataMap =
-    bookMetadataMap[pendingLesson.book].lessonMetadataMap;
+    bookMetadataMap[pendingLesson.bookCode].lessonMetadataMap;
 
-  const lessonCodes = Object.keys(lessonMetadataMap) as Array<
-    keyof typeof lessonMetadataMap
-  >;
+  const lessonCodes = Object.keys(lessonMetadataMap);
 
   return (
     <div className="space-y-5">
@@ -38,9 +34,7 @@ const AddLessonView = ({ pendingLesson, updatePendingLesson }: Props) => {
             sectionId="code"
             options={lessonCodes}
             setSelectedOption={(_, code) => updatePendingLesson({ code })}
-            display={(code) =>
-              `${code} - ${lessonMetadataMap[code].field}`
-            }
+            display={(code) => `${code} - ${lessonMetadataMap[code].field}`}
             required
           />
         </QuestionLayout>
@@ -85,7 +79,7 @@ const AddLessonView = ({ pendingLesson, updatePendingLesson }: Props) => {
           sectionId="book"
           options={bookCodes}
           selectedOption={bookCodes[0]}
-          setSelectedOption={(_, book) => updatePendingLesson({ book })}
+          setSelectedOption={(_, bookCode) => updatePendingLesson({ bookCode })}
           display={(book) => book}
           required
         />
