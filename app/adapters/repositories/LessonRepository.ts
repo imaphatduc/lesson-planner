@@ -122,21 +122,19 @@ export class LessonRepository<
       IProcedureMetadataMapInterface
     >({
       id: lesson.id,
-      name: lesson.name,
       code: lesson.code as Extract<keyof ILessonMetadataMapInterface, string>,
       objectives: lesson.objectives,
       bookCode: lesson.bookCode as Extract<
         keyof IBookMetadataMapInterface,
         string
       >,
+      bookLevel: lesson.bookLevel,
       procedureCode: lesson.procedureCode as Extract<
         keyof IProcedureMetadataMapInterface,
         string
       >,
-      grade: lesson.grade,
-      unit: lesson.unit,
-      unitName: lesson.unitName,
-      page: lesson.page,
+      unitCode: lesson.unitCode,
+      groupCode: lesson.groupCode,
       image: lesson.image,
       targetLanguageItems: lesson.targetLanguageItems.map(
         (targetLanguageItem) =>

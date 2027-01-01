@@ -1,7 +1,7 @@
-import type { ILesson } from "~/utils/lib";
+import type { PendingLesson } from "../lib";
 
 export const uploadLessonImage = (
-  updatePendingLesson: (payload: Partial<ILesson>) => void,
+  updatePendingLesson: (payload: Partial<PendingLesson>) => void,
   file: File
 ) => {
   const src = URL.createObjectURL(file);

@@ -16,9 +16,7 @@ import {
 
 import { MyLessonContext } from "~/contexts";
 
-import type { ILesson } from "~/utils/lib";
-
-import { pendingLessonDefault } from "../lib";
+import { pendingLessonDefault, type PendingLesson } from "../lib";
 
 import AddLessonView from "./AddLessonView";
 import LessonImageUploader from "./LessonImageUploader";
@@ -29,7 +27,7 @@ function AddLessonForm() {
 
   const [mounted, setMounted] = useState(false);
 
-  const [pendingLesson, setPendingLesson] = useLocalStorage<ILesson>(
+  const [pendingLesson, setPendingLesson] = useLocalStorage<PendingLesson>(
     "pending-lesson",
     pendingLessonDefault
   );
@@ -38,7 +36,7 @@ function AddLessonForm() {
     setMounted(true);
   }, []);
 
-  const updatePendingLesson = (payload: Partial<ILesson>) => {
+  const updatePendingLesson = (payload: Partial<PendingLesson>) => {
     setPendingLesson({
       ...pendingLesson,
       ...payload,
@@ -49,7 +47,26 @@ function AddLessonForm() {
 
   const handleAddLessonFormSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    await lessonService.addLesson(bookMetadataMap, pendingLesson);
+
+    const { code, bookCode, bookLevel, unitCode, groupCode } = pendingLesson;
+    if (
+      code === null ||
+      bookCode === null ||
+      bookLevel === null ||
+      unitCode === null
+    ) {
+      e.currentTarget.reportValidity();
+      return;
+    }
+
+    await lessonService.addLesson(bookMetadataMap, {
+      ...pendingLesson,
+      code,
+      bookCode,
+      bookLevel,
+      unitCode,
+      groupCode: groupCode ?? undefined,
+    });
     navigate(`/planning/${pendingLesson.id}`);
   };
 
@@ -74,7 +91,13 @@ function AddLessonForm() {
               pendingLesson={pendingLesson}
               updatePendingLesson={updatePendingLesson}
             />
-            <AddLessonFormSubmitButton />
+            <AddLessonFormSubmitButton
+              disabled={
+                !pendingLesson.code ||
+                !pendingLesson.bookLevel ||
+                !pendingLesson.unitCode
+              }
+            />
           </div>
         </PanelWrapper>
       </HorizontalPanelGroupWrapper>

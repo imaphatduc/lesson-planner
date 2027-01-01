@@ -1,3 +1,4 @@
 import { bookMetadataMap } from "./bookMetadataMap";
+import { bookSeriesMap } from "./bookSeriesMap";
 
-export { bookMetadataMap };
+export { bookMetadataMap, bookSeriesMap };

@@ -1,13 +1,13 @@
 import { FileUploader } from "~/utils/components";
-import type { ILesson } from "~/utils/lib";
 
 import { uploadLessonImage } from "../api";
+import type { PendingLesson } from "../lib";
 
 import UploadedLessonImagePreview from "./UploadedLessonImagePreview";
 
 interface Props {
-  pendingLesson: ILesson;
-  updatePendingLesson: (payload: Partial<ILesson>) => void;
+  pendingLesson: PendingLesson;
+  updatePendingLesson: (payload: Partial<PendingLesson>) => void;
 }
 
 const LessonImageUploader = ({ pendingLesson, updatePendingLesson }: Props) => {

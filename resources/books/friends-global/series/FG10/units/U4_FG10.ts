@@ -1,12 +1,15 @@
-import type { FG_Unit } from "../../../unit";
+import type { BookUnitInterface } from "~/models";
 
-export const U4_FG10: FG_Unit = {
+export const U4_FG10: BookUnitInterface = {
+  code: "4",
   name: "Our planet",
-  lessons: {
-    A: {
+  lessons: [
+    {
+      code: "A",
       name: "Weather",
       page: 46,
       aim: "",
+      numTasks: 1,
       sections: [
         {
           name: "Weather nouns, verbs and adjectives",
@@ -28,10 +31,12 @@ export const U4_FG10: FG_Unit = {
         },
       ],
     },
-    B: {
+    {
+      code: "B",
       name: "Comparison",
       page: 48,
       aim: "",
+      numTasks: 1,
       sections: [
         {
           name: "Comparative adjectives",
@@ -41,10 +46,12 @@ export const U4_FG10: FG_Unit = {
         },
       ],
     },
-    C: {
+    {
+      code: "C",
       name: "Eyewitness",
       page: 49,
       aim: "",
+      numTasks: 1,
       sections: [
         {
           tag: "Strategy",
@@ -60,22 +67,28 @@ export const U4_FG10: FG_Unit = {
         },
       ],
     },
-    D: {
+    {
+      code: "D",
       name: "Superlative adjectives, *too* and *enough*",
       page: 50,
       aim: "",
+      numTasks: 1,
       sections: [],
     },
-    E: {
+    {
+      code: "E",
       name: "Phrasal verbs",
       page: 51,
       aim: "",
+      numTasks: 1,
       sections: [],
     },
-    F: {
+    {
+      code: "F",
       name: "Gliders in the storm",
       page: 52,
       aim: "",
+      numTasks: 1,
       sections: [
         {
           tag: "Strategy",
@@ -87,10 +100,12 @@ export const U4_FG10: FG_Unit = {
         },
       ],
     },
-    G: {
+    {
+      code: "G",
       name: "Photo comparison",
       page: 54,
       aim: "",
+      numTasks: 1,
       sections: [
         {
           tag: "Strategy",
@@ -114,10 +129,12 @@ export const U4_FG10: FG_Unit = {
         },
       ],
     },
-    H: {
+    {
+      code: "H",
       name: "An article",
       page: 55,
       aim: "",
+      numTasks: 1,
       sections: [
         {
           tag: "Strategy",
@@ -133,11 +150,13 @@ export const U4_FG10: FG_Unit = {
         },
       ],
     },
-    I: {
+    {
+      code: "I",
       name: "Extreme weather",
       page: 56,
       aim: "",
+      numTasks: 1,
       sections: [],
     },
-  },
+  ],
 };

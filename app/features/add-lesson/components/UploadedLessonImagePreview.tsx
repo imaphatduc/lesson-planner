@@ -1,12 +1,11 @@
 import { XButton } from "~/adapters/components";
 
-import type { ILesson } from "~/utils/lib";
-
 import { removeLessonImage } from "../api";
+import type { PendingLesson } from "../lib";
 
 interface Props {
-  pendingLesson: ILesson;
-  updatePendingLesson: (payload: Partial<ILesson>) => void;
+  pendingLesson: PendingLesson;
+  updatePendingLesson: (payload: Partial<PendingLesson>) => void;
 }
 
 const UploadedLessonImagePreview = ({

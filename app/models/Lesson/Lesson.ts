@@ -21,19 +21,14 @@ export class Lesson<
 > {
   id: string;
   no?: number;
-  name: string;
   code: Extract<keyof ILessonMetadataMapInterface, string>;
-  /**
-   * Book code
-   */
-  bookCode: Extract<keyof IBookMetadataMapInterface, string>;
-  procedureCode: Extract<keyof IProcedureMetadataMapInterface, string>;
-  grade: number;
-  unit: number;
-  unitName: string;
-  page: number;
-  image: string;
   objectives: LessonObjectives;
+  bookCode: Extract<keyof IBookMetadataMapInterface, string>;
+  bookLevel: string;
+  procedureCode: Extract<keyof IProcedureMetadataMapInterface, string>;
+  unitCode: string;
+  groupCode?: string;
+  image: string;
   targetLanguageItems: TargetLanguageItem[];
   tasks: Task<IStageGroupMetadataMapInterface, IStageMetadataMapInterface>[];
   currentStep: number;
@@ -41,15 +36,13 @@ export class Lesson<
   constructor(lesson: {
     id: string;
     no?: number;
-    name: string;
     code: Extract<keyof ILessonMetadataMapInterface, string>;
     objectives: LessonObjectives;
     bookCode: Extract<keyof IBookMetadataMapInterface, string>;
+    bookLevel: string;
     procedureCode: Extract<keyof IProcedureMetadataMapInterface, string>;
-    grade: number;
-    unit: number;
-    unitName: string;
-    page: number;
+    unitCode: string;
+    groupCode?: string;
     image: string;
     targetLanguageItems: TargetLanguageItem[];
     tasks: Task<IStageGroupMetadataMapInterface, IStageMetadataMapInterface>[];
@@ -57,15 +50,13 @@ export class Lesson<
   }) {
     this.id = lesson.id;
     this.no = lesson.no;
-    this.name = lesson.name;
     this.code = lesson.code;
     this.objectives = lesson.objectives;
     this.bookCode = lesson.bookCode;
+    this.bookLevel = lesson.bookLevel;
     this.procedureCode = lesson.procedureCode;
-    this.grade = lesson.grade;
-    this.unit = lesson.unit;
-    this.unitName = lesson.unitName;
-    this.page = lesson.page;
+    this.unitCode = lesson.unitCode;
+    this.groupCode = lesson.groupCode;
     this.image = lesson.image;
     this.targetLanguageItems = lesson.targetLanguageItems;
     this.tasks = lesson.tasks;

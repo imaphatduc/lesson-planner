@@ -1,3 +1,7 @@
-import type { LessonGroup } from "./LessonGroup.type";
+import type { SPOUT_LessonGroup } from "./types";
 
-export type { LessonGroup };
+export type { SPOUT_LessonGroup };
+
+import { SPOUT_lessonMetadataMap } from "./data";
+
+export { SPOUT_lessonMetadataMap };

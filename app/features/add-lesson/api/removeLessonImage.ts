@@ -1,7 +1,7 @@
-import type { ILesson } from "~/utils/lib";
+import type { PendingLesson } from "../lib";
 
 export const removeLessonImage = (
-  updatePendingLesson: (payload: Partial<ILesson>) => void
+  updatePendingLesson: (payload: Partial<PendingLesson>) => void
 ) => {
   updatePendingLesson({ image: "" });
 };

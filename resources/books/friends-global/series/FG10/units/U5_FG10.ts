@@ -1,12 +1,15 @@
-import type { FG_Unit } from "../../../unit";
+import type { BookUnitInterface } from "~/models";
 
-export const U5_FG10: FG_Unit = {
+export const U5_FG10: BookUnitInterface = {
+  code: "5",
   name: "Ambition",
-  lessons: {
-    A: {
+  lessons: [
+    {
+      code: "A",
       name: "Jobs",
       page: 58,
       aim: "",
+      numTasks: 1,
       sections: [
         {
           name: "Jobs (1)",
@@ -27,16 +30,20 @@ export const U5_FG10: FG_Unit = {
         },
       ],
     },
-    B: {
+    {
+      code: "B",
       name: "*will*, *be going to* and the first conditional",
       page: 60,
       aim: "",
+      numTasks: 1,
       sections: [],
     },
-    C: {
+    {
+      code: "C",
       name: "Changing jobs",
       page: 61,
       aim: "",
+      numTasks: 1,
       sections: [
         {
           tag: "Strategy",
@@ -56,16 +63,20 @@ export const U5_FG10: FG_Unit = {
         },
       ],
     },
-    D: {
+    {
+      code: "D",
       name: "Defining and non-defining relative clauses",
       page: 62,
       aim: "",
+      numTasks: 1,
       sections: [],
     },
-    E: {
+    {
+      code: "E",
       name: "Prefixes",
       page: 63,
       aim: "",
+      numTasks: 1,
       sections: [
         {
           name: "Single words vs hyphenated words",
@@ -76,10 +87,12 @@ export const U5_FG10: FG_Unit = {
         },
       ],
     },
-    F: {
+    {
+      code: "F",
       name: "Dream jobs",
       page: 64,
       aim: "",
+      numTasks: 1,
       sections: [
         {
           tag: "Strategy",
@@ -91,10 +104,12 @@ export const U5_FG10: FG_Unit = {
         },
       ],
     },
-    G: {
+    {
+      code: "G",
       name: "Student holiday jobs",
       page: 66,
       aim: "",
+      numTasks: 1,
       sections: [
         {
           tag: "Vocabulary",
@@ -114,10 +129,12 @@ export const U5_FG10: FG_Unit = {
         },
       ],
     },
-    H: {
+    {
+      code: "H",
       name: "An application letter",
       page: 67,
       aim: "",
+      numTasks: 1,
       sections: [
         {
           tag: "Strategy",
@@ -125,11 +142,13 @@ export const U5_FG10: FG_Unit = {
         },
       ],
     },
-    I: {
+    {
+      code: "I",
       name: "Entrepreneurs",
       page: 56,
       aim: "",
+      numTasks: 1,
       sections: [],
     },
-  },
+  ],
 };

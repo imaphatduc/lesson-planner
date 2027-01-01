@@ -1,12 +1,15 @@
-import type { FG_Unit } from "../../../unit";
+import type { BookUnitInterface } from "~/models";
 
-export const U3_FG10: FG_Unit = {
+export const U3_FG10: BookUnitInterface = {
+  code: "3",
   name: "On screen",
-  lessons: {
-    A: {
+  lessons: [
+    {
+      code: "A",
       name: "Films and TV programmes",
       page: 34,
       aim: "",
+      numTasks: 1,
       sections: [
         {
           name: "Films and TV programmes",
@@ -27,10 +30,12 @@ export const U3_FG10: FG_Unit = {
         },
       ],
     },
-    B: {
+    {
+      code: "B",
       name: "Quantity",
       page: 36,
       aim: "",
+      numTasks: 1,
       sections: [
         {
           name: "*some* and *any*",
@@ -40,10 +45,12 @@ export const U3_FG10: FG_Unit = {
         },
       ],
     },
-    C: {
+    {
+      code: "C",
       name: "Advertising",
       page: 37,
       aim: "",
+      numTasks: 1,
       sections: [
         {
           tag: "Strategy",
@@ -55,10 +62,12 @@ export const U3_FG10: FG_Unit = {
         },
       ],
     },
-    D: {
+    {
+      code: "D",
       name: "*must*, *mustn't* and *needn't / don't have to*",
       page: 38,
       aim: "",
+      numTasks: 1,
       sections: [
         {
           tag: "Speaking",
@@ -66,10 +75,12 @@ export const U3_FG10: FG_Unit = {
         },
       ],
     },
-    E: {
+    {
+      code: "E",
       name: "Negative adjective prefixes",
       page: 39,
       aim: "",
+      numTasks: 1,
       sections: [
         {
           tag: "Dictionary work",
@@ -77,10 +88,12 @@ export const U3_FG10: FG_Unit = {
         },
       ],
     },
-    F: {
+    {
+      code: "F",
       name: "Video games and health",
       page: 40,
       aim: "",
+      numTasks: 1,
       sections: [
         {
           tag: "Strategy",
@@ -92,10 +105,12 @@ export const U3_FG10: FG_Unit = {
         },
       ],
     },
-    G: {
+    {
+      code: "G",
       name: "Reaching an agreement",
       page: 42,
       aim: "",
+      numTasks: 1,
       sections: [
         {
           tag: "Strategy",
@@ -111,10 +126,12 @@ export const U3_FG10: FG_Unit = {
         },
       ],
     },
-    H: {
+    {
+      code: "H",
       name: "An informal letter",
       page: 43,
       aim: "",
+      numTasks: 1,
       sections: [
         {
           name: "Making invitations",
@@ -129,11 +146,13 @@ export const U3_FG10: FG_Unit = {
         },
       ],
     },
-    I: {
+    {
+      code: "I",
       name: "Entertainment",
       page: 44,
       aim: "",
+      numTasks: 1,
       sections: [],
     },
-  },
+  ],
 };

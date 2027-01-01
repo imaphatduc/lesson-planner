@@ -1,12 +1,15 @@
-import type { FG_Unit } from "../../../../unit";
+import type { BookUnitInterface } from "~/models";
 
-export const U6_FG10: FG_Unit = {
+export const U6_FG10: BookUnitInterface = {
+  code: "6",
   name: "Money",
-  lessons: {
-    A: {
+  lessons: [
+    {
+      code: "A",
       name: "Spending power",
       page: 70,
       aim: "",
+      numTasks: 1,
       sections: [
         {
           name: "Numbers and currencies",
@@ -27,16 +30,20 @@ export const U6_FG10: FG_Unit = {
         },
       ],
     },
-    B: {
+    {
+      code: "B",
       name: "The second conditional",
       page: 72,
       aim: "",
+      numTasks: 1,
       sections: [],
     },
-    C: {
+    {
+      code: "C",
       name: "Honesty pays",
       page: 73,
       aim: "",
+      numTasks: 1,
       sections: [
         {
           tag: "Strategy",
@@ -56,10 +63,12 @@ export const U6_FG10: FG_Unit = {
         },
       ],
     },
-    D: {
+    {
+      code: "D",
       name: "Past perfect",
       page: 74,
       aim: "",
+      numTasks: 1,
       sections: [
         {
           tag: "Use of English",
@@ -67,10 +76,12 @@ export const U6_FG10: FG_Unit = {
         },
       ],
     },
-    E: {
+    {
+      code: "E",
       name: "Verb patterns",
       page: 75,
       aim: "",
+      numTasks: 1,
       sections: [
         {
           name: "Verb + infinitive, *-ing* form or bare form",
@@ -81,10 +92,12 @@ export const U6_FG10: FG_Unit = {
         },
       ],
     },
-    F: {
+    {
+      code: "F",
       name: "Aaron Levie",
       page: 76,
       aim: "",
+      numTasks: 1,
       sections: [
         {
           tag: "Strategy",
@@ -96,10 +109,12 @@ export const U6_FG10: FG_Unit = {
         },
       ],
     },
-    G: {
+    {
+      code: "G",
       name: "Photo comparison and presentation",
       page: 76,
       aim: "",
+      numTasks: 1,
       sections: [
         {
           tag: "Vocabulary",
@@ -123,10 +138,12 @@ export const U6_FG10: FG_Unit = {
         },
       ],
     },
-    H: {
+    {
+      code: "H",
       name: "An opinion essay",
       page: 79,
       aim: "",
+      numTasks: 1,
       sections: [
         {
           tag: "Strategy",
@@ -134,11 +151,13 @@ export const U6_FG10: FG_Unit = {
         },
       ],
     },
-    I: {
+    {
+      code: "I",
       name: "The World Bank",
       page: 80,
       aim: "",
+      numTasks: 1,
       sections: [],
     },
-  },
+  ],
 };

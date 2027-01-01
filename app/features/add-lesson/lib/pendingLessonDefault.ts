@@ -1,23 +1,20 @@
 import { v4 as uuid } from "uuid";
 
-import type { ILesson } from "~/utils/lib";
+import type { PendingLesson } from "./PendingLesson.type";
 
-export const pendingLessonDefault: ILesson = {
+export const pendingLessonDefault: PendingLesson = {
   id: uuid(),
-  name: "",
-  code: "A",
+  code: null,
   objectives: {
-    book: "",
     knowledge: "",
     ability: "",
     behavior: "",
   },
-  bookCode: "FG",
+  bookCode: null,
+  bookLevel: null,
   procedureCode: "PPP",
-  grade: 0,
-  unit: 0,
-  unitName: "",
-  page: 0,
+  unitCode: null,
+  groupCode: null,
   image: "",
   targetLanguageItems: [
     {

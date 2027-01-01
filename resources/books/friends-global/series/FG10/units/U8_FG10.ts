@@ -1,12 +1,15 @@
-import type { FG_Unit } from "../../../unit";
+import type { BookUnitInterface } from "~/models";
 
-export const U8_FG10: FG_Unit = {
+export const U8_FG10: BookUnitInterface = {
+  code: "8",
   name: "Science",
-  lessons: {
-    A: {
+  lessons: [
+    {
+      code: "A",
       name: "Gadgets",
       page: 94,
       aim: "",
+      numTasks: 1,
       sections: [
         {
           name: "Materials",
@@ -20,16 +23,20 @@ export const U8_FG10: FG_Unit = {
         },
       ],
     },
-    B: {
+    {
+      code: "B",
       name: "The passive (present simple and past simple)",
       page: 96,
       aim: "",
+      numTasks: 1,
       sections: [],
     },
-    C: {
+    {
+      code: "C",
       name: "Intentions of the speaker",
       page: 97,
       aim: "",
+      numTasks: 1,
       sections: [
         {
           tag: "Strategy",
@@ -37,16 +44,20 @@ export const U8_FG10: FG_Unit = {
         },
       ],
     },
-    D: {
+    {
+      code: "D",
       name: "The passive (present perfect, future and modal verbs)",
       page: 98,
       aim: "",
+      numTasks: 1,
       sections: [],
     },
-    E: {
+    {
+      code: "E",
       name: "Verb + preposition",
       page: 99,
       aim: "",
+      numTasks: 1,
       sections: [
         {
           tag: "Dictionary work",
@@ -54,10 +65,12 @@ export const U8_FG10: FG_Unit = {
         },
       ],
     },
-    F: {
+    {
+      code: "F",
       name: "Great inventions?",
       page: 100,
       aim: "",
+      numTasks: 1,
       sections: [
         {
           tag: "Strategy",
@@ -69,10 +82,12 @@ export const U8_FG10: FG_Unit = {
         },
       ],
     },
-    G: {
+    {
+      code: "G",
       name: "Making a complaint",
       page: 102,
       aim: "",
+      numTasks: 1,
       sections: [
         {
           tag: "Strategy",
@@ -92,10 +107,12 @@ export const U8_FG10: FG_Unit = {
         },
       ],
     },
-    H: {
+    {
+      code: "H",
       name: "A formal letter",
       page: 103,
       aim: "",
+      numTasks: 1,
       sections: [
         {
           tag: "Strategy",
@@ -107,11 +124,13 @@ export const U8_FG10: FG_Unit = {
         },
       ],
     },
-    I: {
+    {
+      code: "I",
       name: "Virtual education",
       page: 104,
       aim: "",
+      numTasks: 1,
       sections: [],
     },
-  },
+  ],
 };

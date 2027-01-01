@@ -1,9 +1,6 @@
-import type { FG_IntroductionUnit, FG_Unit } from "./unit";
+import type { BookInterface } from "~/models";
 
-export type FriendsGlobalBook = {
-  name: string;
-  units: {
-    I: FG_IntroductionUnit;
-    [key: number]: FG_Unit;
-  };
-};
+export interface FriendsGlobalBook extends BookInterface {
+  code: "FG";
+  level: "10" | "11" | "12";
+}

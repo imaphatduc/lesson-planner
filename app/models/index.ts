@@ -16,7 +16,13 @@ import type {
   LessonMetadataMapInterface,
   LessonObjectives,
 } from "./Lesson";
-import type { BookMetadataInterface, BookMetadataMapInterface } from "./Book";
+import type {
+  BookMetadataInterface,
+  BookMetadataMapInterface,
+  BookSeriesMapInterface,
+  BookInterface,
+  BookUnitInterface,
+} from "./Book";
 import type {
   ProcedureMetadataInterface,
   ProcedureMetadataMapInterface,
@@ -39,6 +45,9 @@ export type {
   //
   BookMetadataInterface,
   BookMetadataMapInterface,
+  BookSeriesMapInterface,
+  BookInterface,
+  BookUnitInterface,
   //
   ProcedureMetadataInterface,
   ProcedureMetadataMapInterface,

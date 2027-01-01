@@ -1,12 +1,15 @@
-import type { FG_Unit } from "../../../unit";
+import type { BookUnitInterface } from "~/models";
 
-export const U1_FG10: FG_Unit = {
+export const U1_FG10: BookUnitInterface = {
+  code: "1",
   name: "Feelings",
-  lessons: {
-    A: {
+  lessons: [
+    {
+      code: "A",
       page: 10,
       name: "How do you feel?",
       aim: "",
+      numTasks: 1,
       sections: [
         {
           name: "Adjectives to describe feelings",
@@ -21,16 +24,20 @@ export const U1_FG10: FG_Unit = {
         },
       ],
     },
-    B: {
+    {
+      code: "B",
       page: 12,
       name: "Past simple (affirmative)",
       aim: "",
+      numTasks: 1,
       sections: [],
     },
-    C: {
+    {
+      code: "C",
       page: 13,
       name: "Problems, problems!",
       aim: "",
+      numTasks: 1,
       sections: [
         {
           tag: "Strategy",
@@ -50,10 +57,12 @@ export const U1_FG10: FG_Unit = {
         },
       ],
     },
-    D: {
+    {
+      code: "D",
       page: 14,
       name: "Past simple (negative and interrogative), Question words",
       aim: "",
+      numTasks: 1,
       sections: [
         {
           tag: "Listening",
@@ -61,10 +70,12 @@ export const U1_FG10: FG_Unit = {
         },
       ],
     },
-    E: {
+    {
+      code: "E",
       page: 15,
       name: "Adjective endings",
       aim: "",
+      numTasks: 1,
       sections: [
         {
           name: "*-ed* and *-ing* adjectives",
@@ -75,10 +86,12 @@ export const U1_FG10: FG_Unit = {
         },
       ],
     },
-    F: {
+    {
+      code: "F",
       page: 16,
       name: "Painless",
       aim: "",
+      numTasks: 1,
       sections: [
         {
           tag: "Strategy",
@@ -90,10 +103,12 @@ export const U1_FG10: FG_Unit = {
         },
       ],
     },
-    G: {
+    {
+      code: "G",
       page: 18,
       name: "Narrating events",
       aim: "",
+      numTasks: 1,
       sections: [
         {
           tag: "Strategy",
@@ -109,10 +124,12 @@ export const U1_FG10: FG_Unit = {
         },
       ],
     },
-    H: {
+    {
+      code: "H",
       name: "A description of an event",
       page: 19,
       aim: "",
+      numTasks: 1,
       sections: [
         {
           tag: "Strategy",
@@ -120,11 +137,13 @@ export const U1_FG10: FG_Unit = {
         },
       ],
     },
-    I: {
+    {
+      code: "I",
       name: "The British",
       page: 20,
       aim: "",
+      numTasks: 1,
       sections: [],
     },
-  },
+  ],
 };

@@ -4,6 +4,7 @@ interface Props<IOption extends string | number> {
   name?: string;
   options: IOption[];
   defaultValue: IOption | string;
+  value?: IOption | "";
   handleChange: ReactEventHandler<HTMLSelectElement>;
   display: (option: IOption) => string;
   required?: boolean;
@@ -13,6 +14,7 @@ const SelectBox = <IOption extends string | number>({
   name,
   options,
   defaultValue,
+  value,
   handleChange,
   display,
   required = false,
@@ -22,11 +24,15 @@ const SelectBox = <IOption extends string | number>({
       <select
         name={name}
         className="select select-bordered w-full py-1"
-        defaultValue={defaultValue}
+        {...(value === undefined ? { defaultValue } : { value })}
         onChange={handleChange}
         required={required}
       >
-        <option className="bg-neutral-400 dark:bg-neutral-600" disabled>
+        <option
+          value={value === undefined ? undefined : ""}
+          className="bg-neutral-400 dark:bg-neutral-600"
+          disabled
+        >
           {typeof defaultValue === "number"
             ? display(defaultValue)
             : defaultValue}

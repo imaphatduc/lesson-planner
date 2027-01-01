@@ -1,12 +1,15 @@
-import type { FG_Unit } from "../../../unit";
+import type { BookUnitInterface } from "~/models";
 
-export const U2_FG10: FG_Unit = {
+export const U2_FG10: BookUnitInterface = {
+  code: "2",
   name: "Adventure",
-  lessons: {
-    A: {
+  lessons: [
+    {
+      code: "A",
       page: 22,
       name: "Landscapes",
       aim: "",
+      numTasks: 1,
       sections: [
         {
           name: "Landscape: features",
@@ -23,16 +26,20 @@ export const U2_FG10: FG_Unit = {
         },
       ],
     },
-    B: {
+    {
+      code: "B",
       page: 24,
       name: "Past continuous",
       aim: "",
+      numTasks: 1,
       sections: [],
     },
-    C: {
+    {
+      code: "C",
       page: 25,
       name: "Adrenaline junkies",
       aim: "",
+      numTasks: 1,
       sections: [
         {
           tag: "Strategy",
@@ -44,10 +51,12 @@ export const U2_FG10: FG_Unit = {
         },
       ],
     },
-    D: {
+    {
+      code: "D",
       page: 26,
       name: "Contrast: past simple and past continuous",
       aim: "",
+      numTasks: 1,
       sections: [
         {
           name: "*while* / *as* and *when*",
@@ -58,10 +67,12 @@ export const U2_FG10: FG_Unit = {
         },
       ],
     },
-    E: {
+    {
+      code: "E",
       page: 27,
       name: "Word building",
       aim: "",
+      numTasks: 1,
       sections: [
         {
           name: "Related verbs and nouns",
@@ -72,10 +83,12 @@ export const U2_FG10: FG_Unit = {
         },
       ],
     },
-    F: {
+    {
+      code: "F",
       page: 28,
       name: "Lost at sea",
       aim: "",
+      numTasks: 1,
       sections: [
         {
           tag: "Strategy",
@@ -87,10 +100,12 @@ export const U2_FG10: FG_Unit = {
         },
       ],
     },
-    G: {
+    {
+      code: "G",
       page: 30,
       name: "Photo description",
       aim: "",
+      numTasks: 1,
       sections: [
         {
           tag: "Strategy",
@@ -110,10 +125,12 @@ export const U2_FG10: FG_Unit = {
         },
       ],
     },
-    H: {
+    {
+      code: "H",
       page: 31,
       name: "An invitation",
       aim: "",
+      numTasks: 1,
       sections: [
         {
           tag: "Strategy",
@@ -129,11 +146,13 @@ export const U2_FG10: FG_Unit = {
         },
       ],
     },
-    I: {
+    {
+      code: "I",
       name: "Ann Davison",
       page: 32,
       aim: "",
+      numTasks: 1,
       sections: [],
     },
-  },
+  ],
 };

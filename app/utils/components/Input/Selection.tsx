@@ -39,6 +39,7 @@ const Selection = <IOption extends string | number>({
       name={name}
       options={options}
       defaultValue={selectedOption ?? "Pick one"}
+      value={selectedOption ?? ""}
       handleChange={handleChange}
       display={display}
       required={required}

@@ -1,12 +1,15 @@
-import type { IntroductionUnit_FG } from "../../types";
+import type { BookUnitInterface } from "~/models";
 
-export const UI_FG10: IntroductionUnit_FG = {
+export const UI_FG10: BookUnitInterface = {
+  code: "I",
   name: "Introduction",
-  lessons: {
-    A: {
+  lessons: [
+    {
+      code: "A",
       page: 6,
       name: "Likes and dislikes",
       aim: "",
+      numTasks: 1,
       sections: [
         {
           name: "Sports and hobbies",
@@ -20,20 +23,24 @@ export const UI_FG10: IntroductionUnit_FG = {
         },
       ],
     },
-    B: {
+    {
+      code: "B",
       page: 7,
       name: "Contrast: present simple and present continuous",
       aim: "",
+      numTasks: 1,
       sections: [
         {
           name: "Present tense contrast",
         },
       ],
     },
-    C: {
+    {
+      code: "C",
       page: 8,
       name: "Describing people",
       aim: "",
+      numTasks: 1,
       sections: [
         {
           name: "Describing hair",
@@ -44,15 +51,17 @@ export const UI_FG10: IntroductionUnit_FG = {
         },
       ],
     },
-    D: {
+    {
+      code: "D",
       page: 9,
       name: "Articles",
       aim: "",
+      numTasks: 1,
       sections: [
         {
           name: "*a* / *an* and *the*",
         },
       ],
     },
-  },
+  ],
 };

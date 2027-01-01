@@ -1,3 +1,3 @@
-import type { FG_Section } from "./FG_Section.type";
+import type { FG_SectionTag } from "./FG_SectionTag.type";
 
-export type { FG_Section };
+export type { FG_SectionTag };

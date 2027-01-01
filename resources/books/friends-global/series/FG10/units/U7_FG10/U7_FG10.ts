@@ -1,12 +1,15 @@
-import type { FG_Unit } from "../../../../unit";
+import type { BookUnitInterface } from "~/models";
 
-export const U7_FG10: FG_Unit = {
+export const U7_FG10: BookUnitInterface = {
+  code: "7",
   name: "Tourism",
-  lessons: {
-    A: {
+  lessons: [
+    {
+      code: "A",
       name: "Worth a visit",
       page: 82,
       aim: "",
+      numTasks: 1,
       sections: [
         {
           name: "Tourist attractions (1)",
@@ -24,16 +27,20 @@ export const U7_FG10: FG_Unit = {
         },
       ],
     },
-    B: {
+    {
+      code: "B",
       name: "Present perfect vs past simple",
       page: 84,
       aim: "",
+      numTasks: 1,
       sections: [],
     },
-    C: {
+    {
+      code: "C",
       name: "Check your ticket!",
       page: 85,
       aim: "",
+      numTasks: 1,
       sections: [
         {
           tag: "Strategy",
@@ -45,16 +52,20 @@ export const U7_FG10: FG_Unit = {
         },
       ],
     },
-    D: {
+    {
+      code: "D",
       name: "Reported speech",
       page: 86,
       aim: "",
+      numTasks: 1,
       sections: [],
     },
-    E: {
+    {
+      code: "E",
       name: "Compounds",
       page: 87,
       aim: "",
+      numTasks: 1,
       sections: [
         {
           tag: "Vocabulary",
@@ -62,10 +73,12 @@ export const U7_FG10: FG_Unit = {
         },
       ],
     },
-    F: {
+    {
+      code: "F",
       name: "Adventure holidays",
       page: 88,
       aim: "",
+      numTasks: 1,
       sections: [
         {
           tag: "Strategy",
@@ -77,10 +90,12 @@ export const U7_FG10: FG_Unit = {
         },
       ],
     },
-    G: {
+    {
+      code: "G",
       name: "Planning a holiday",
       page: 90,
       aim: "",
+      numTasks: 1,
       sections: [
         {
           tag: "Strategy",
@@ -96,10 +111,12 @@ export const U7_FG10: FG_Unit = {
         },
       ],
     },
-    H: {
+    {
+      code: "H",
       name: "A holiday blog",
       page: 91,
       aim: "",
+      numTasks: 1,
       sections: [
         {
           tag: "Strategy",
@@ -111,11 +128,13 @@ export const U7_FG10: FG_Unit = {
         },
       ],
     },
-    I: {
+    {
+      code: "I",
       name: "Landscapes",
       page: 92,
       aim: "",
+      numTasks: 1,
       sections: [],
     },
-  },
+  ],
 };
