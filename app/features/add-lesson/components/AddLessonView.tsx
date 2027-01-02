@@ -160,9 +160,8 @@ const AddLessonView = ({ pendingLesson, updatePendingLesson }: Props) => {
 
               updatePendingLesson({
                 code,
-                tasks: [...Array(chosenLesson.numTasks).keys()].map((id) => ({
-                  id: id + 1,
-                  instructions: "",
+                tasks: chosenLesson.tasks.map((task) => ({
+                  code: task.code,
                   stageGroups: [],
                   stages: [],
                 })),
@@ -185,7 +184,7 @@ const AddLessonView = ({ pendingLesson, updatePendingLesson }: Props) => {
           </QuestionLayout>
 
           <QuestionLayout order={10} question="How many tasks">
-            <Input disabled value={chosenLesson.numTasks} required />
+            <Input disabled value={chosenLesson.tasks.length} required />
           </QuestionLayout>
 
           {chosenLesson.aim && (

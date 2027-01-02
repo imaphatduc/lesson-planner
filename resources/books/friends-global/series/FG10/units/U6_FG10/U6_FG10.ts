@@ -9,7 +9,7 @@ export const U6_FG10: BookUnitInterface = {
       name: "Spending power",
       page: 70,
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [
         {
           name: "Numbers and currencies",
@@ -35,7 +35,7 @@ export const U6_FG10: BookUnitInterface = {
       name: "The second conditional",
       page: 72,
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [],
     },
     {
@@ -43,7 +43,7 @@ export const U6_FG10: BookUnitInterface = {
       name: "Honesty pays",
       page: 73,
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [
         {
           tag: "Strategy",
@@ -68,7 +68,7 @@ export const U6_FG10: BookUnitInterface = {
       name: "Past perfect",
       page: 74,
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [
         {
           tag: "Use of English",
@@ -81,7 +81,7 @@ export const U6_FG10: BookUnitInterface = {
       name: "Verb patterns",
       page: 75,
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [
         {
           name: "Verb + infinitive, *-ing* form or bare form",
@@ -97,7 +97,7 @@ export const U6_FG10: BookUnitInterface = {
       name: "Aaron Levie",
       page: 76,
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [
         {
           tag: "Strategy",
@@ -114,7 +114,7 @@ export const U6_FG10: BookUnitInterface = {
       name: "Photo comparison and presentation",
       page: 76,
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [
         {
           tag: "Vocabulary",
@@ -143,7 +143,7 @@ export const U6_FG10: BookUnitInterface = {
       name: "An opinion essay",
       page: 79,
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [
         {
           tag: "Strategy",
@@ -156,7 +156,7 @@ export const U6_FG10: BookUnitInterface = {
       name: "The World Bank",
       page: 80,
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [],
     },
   ],

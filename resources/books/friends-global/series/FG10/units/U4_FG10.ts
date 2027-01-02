@@ -9,7 +9,7 @@ export const U4_FG10: BookUnitInterface = {
       name: "Weather",
       page: 46,
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [
         {
           name: "Weather nouns, verbs and adjectives",
@@ -36,7 +36,7 @@ export const U4_FG10: BookUnitInterface = {
       name: "Comparison",
       page: 48,
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [
         {
           name: "Comparative adjectives",
@@ -51,7 +51,7 @@ export const U4_FG10: BookUnitInterface = {
       name: "Eyewitness",
       page: 49,
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [
         {
           tag: "Strategy",
@@ -72,7 +72,7 @@ export const U4_FG10: BookUnitInterface = {
       name: "Superlative adjectives, *too* and *enough*",
       page: 50,
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [],
     },
     {
@@ -80,7 +80,7 @@ export const U4_FG10: BookUnitInterface = {
       name: "Phrasal verbs",
       page: 51,
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [],
     },
     {
@@ -88,7 +88,7 @@ export const U4_FG10: BookUnitInterface = {
       name: "Gliders in the storm",
       page: 52,
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [
         {
           tag: "Strategy",
@@ -105,7 +105,7 @@ export const U4_FG10: BookUnitInterface = {
       name: "Photo comparison",
       page: 54,
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [
         {
           tag: "Strategy",
@@ -134,7 +134,7 @@ export const U4_FG10: BookUnitInterface = {
       name: "An article",
       page: 55,
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [
         {
           tag: "Strategy",
@@ -155,7 +155,7 @@ export const U4_FG10: BookUnitInterface = {
       name: "Extreme weather",
       page: 56,
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [],
     },
   ],

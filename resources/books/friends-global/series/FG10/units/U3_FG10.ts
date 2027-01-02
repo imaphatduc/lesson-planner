@@ -9,7 +9,7 @@ export const U3_FG10: BookUnitInterface = {
       name: "Films and TV programmes",
       page: 34,
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [
         {
           name: "Films and TV programmes",
@@ -35,7 +35,7 @@ export const U3_FG10: BookUnitInterface = {
       name: "Quantity",
       page: 36,
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [
         {
           name: "*some* and *any*",
@@ -50,7 +50,7 @@ export const U3_FG10: BookUnitInterface = {
       name: "Advertising",
       page: 37,
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [
         {
           tag: "Strategy",
@@ -67,7 +67,7 @@ export const U3_FG10: BookUnitInterface = {
       name: "*must*, *mustn't* and *needn't / don't have to*",
       page: 38,
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [
         {
           tag: "Speaking",
@@ -80,7 +80,7 @@ export const U3_FG10: BookUnitInterface = {
       name: "Negative adjective prefixes",
       page: 39,
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [
         {
           tag: "Dictionary work",
@@ -93,7 +93,7 @@ export const U3_FG10: BookUnitInterface = {
       name: "Video games and health",
       page: 40,
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [
         {
           tag: "Strategy",
@@ -110,7 +110,7 @@ export const U3_FG10: BookUnitInterface = {
       name: "Reaching an agreement",
       page: 42,
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [
         {
           tag: "Strategy",
@@ -131,7 +131,7 @@ export const U3_FG10: BookUnitInterface = {
       name: "An informal letter",
       page: 43,
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [
         {
           name: "Making invitations",
@@ -151,7 +151,7 @@ export const U3_FG10: BookUnitInterface = {
       name: "Entertainment",
       page: 44,
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [],
     },
   ],

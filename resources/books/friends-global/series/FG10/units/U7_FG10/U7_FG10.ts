@@ -9,7 +9,7 @@ export const U7_FG10: BookUnitInterface = {
       name: "Worth a visit",
       page: 82,
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [
         {
           name: "Tourist attractions (1)",
@@ -32,7 +32,7 @@ export const U7_FG10: BookUnitInterface = {
       name: "Present perfect vs past simple",
       page: 84,
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [],
     },
     {
@@ -40,7 +40,7 @@ export const U7_FG10: BookUnitInterface = {
       name: "Check your ticket!",
       page: 85,
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [
         {
           tag: "Strategy",
@@ -57,7 +57,7 @@ export const U7_FG10: BookUnitInterface = {
       name: "Reported speech",
       page: 86,
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [],
     },
     {
@@ -65,7 +65,7 @@ export const U7_FG10: BookUnitInterface = {
       name: "Compounds",
       page: 87,
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [
         {
           tag: "Vocabulary",
@@ -78,7 +78,7 @@ export const U7_FG10: BookUnitInterface = {
       name: "Adventure holidays",
       page: 88,
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [
         {
           tag: "Strategy",
@@ -95,7 +95,7 @@ export const U7_FG10: BookUnitInterface = {
       name: "Planning a holiday",
       page: 90,
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [
         {
           tag: "Strategy",
@@ -116,7 +116,7 @@ export const U7_FG10: BookUnitInterface = {
       name: "A holiday blog",
       page: 91,
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [
         {
           tag: "Strategy",
@@ -133,7 +133,7 @@ export const U7_FG10: BookUnitInterface = {
       name: "Landscapes",
       page: 92,
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [],
     },
   ],

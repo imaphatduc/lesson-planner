@@ -9,7 +9,7 @@ export const UI_FG10: BookUnitInterface = {
       page: 6,
       name: "Likes and dislikes",
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [
         {
           name: "Sports and hobbies",
@@ -28,7 +28,7 @@ export const UI_FG10: BookUnitInterface = {
       page: 7,
       name: "Contrast: present simple and present continuous",
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [
         {
           name: "Present tense contrast",
@@ -40,7 +40,7 @@ export const UI_FG10: BookUnitInterface = {
       page: 8,
       name: "Describing people",
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [
         {
           name: "Describing hair",
@@ -56,7 +56,7 @@ export const UI_FG10: BookUnitInterface = {
       page: 9,
       name: "Articles",
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [
         {
           name: "*a* / *an* and *the*",

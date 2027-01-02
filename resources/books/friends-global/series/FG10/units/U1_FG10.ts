@@ -9,7 +9,7 @@ export const U1_FG10: BookUnitInterface = {
       page: 10,
       name: "How do you feel?",
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [
         {
           name: "Adjectives to describe feelings",
@@ -29,7 +29,7 @@ export const U1_FG10: BookUnitInterface = {
       page: 12,
       name: "Past simple (affirmative)",
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [],
     },
     {
@@ -37,7 +37,7 @@ export const U1_FG10: BookUnitInterface = {
       page: 13,
       name: "Problems, problems!",
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [
         {
           tag: "Strategy",
@@ -62,7 +62,7 @@ export const U1_FG10: BookUnitInterface = {
       page: 14,
       name: "Past simple (negative and interrogative), Question words",
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [
         {
           tag: "Listening",
@@ -75,7 +75,7 @@ export const U1_FG10: BookUnitInterface = {
       page: 15,
       name: "Adjective endings",
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [
         {
           name: "*-ed* and *-ing* adjectives",
@@ -91,7 +91,7 @@ export const U1_FG10: BookUnitInterface = {
       page: 16,
       name: "Painless",
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [
         {
           tag: "Strategy",
@@ -108,7 +108,7 @@ export const U1_FG10: BookUnitInterface = {
       page: 18,
       name: "Narrating events",
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [
         {
           tag: "Strategy",
@@ -129,7 +129,7 @@ export const U1_FG10: BookUnitInterface = {
       name: "A description of an event",
       page: 19,
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [
         {
           tag: "Strategy",
@@ -142,7 +142,7 @@ export const U1_FG10: BookUnitInterface = {
       name: "The British",
       page: 20,
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [],
     },
   ],

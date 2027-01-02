@@ -160,8 +160,7 @@ export class LessonRepository<
       IStageGroupMetadataMapInterface,
       IStageMetadataMapInterface
     >({
-      id: task.id,
-      instructions: task.instructions,
+      code: task.code,
       stageGroups:
         task.stageGroups as TaskStageGroupInterface<IStageGroupMetadataMapInterface>[],
       stages: task.stages as TaskStageInterface<

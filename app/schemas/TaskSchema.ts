@@ -16,8 +16,7 @@ interface TaskStage {
 }
 
 export interface TaskSchema {
-  id: number;
-  instructions: string;
+  code: string;
   stageGroups: TaskStageGroup[];
   stages: TaskStage[];
   field?: string;

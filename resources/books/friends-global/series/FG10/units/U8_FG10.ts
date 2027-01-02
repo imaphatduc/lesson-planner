@@ -9,7 +9,7 @@ export const U8_FG10: BookUnitInterface = {
       name: "Gadgets",
       page: 94,
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [
         {
           name: "Materials",
@@ -28,7 +28,7 @@ export const U8_FG10: BookUnitInterface = {
       name: "The passive (present simple and past simple)",
       page: 96,
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [],
     },
     {
@@ -36,7 +36,7 @@ export const U8_FG10: BookUnitInterface = {
       name: "Intentions of the speaker",
       page: 97,
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [
         {
           tag: "Strategy",
@@ -49,7 +49,7 @@ export const U8_FG10: BookUnitInterface = {
       name: "The passive (present perfect, future and modal verbs)",
       page: 98,
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [],
     },
     {
@@ -57,7 +57,7 @@ export const U8_FG10: BookUnitInterface = {
       name: "Verb + preposition",
       page: 99,
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [
         {
           tag: "Dictionary work",
@@ -70,7 +70,7 @@ export const U8_FG10: BookUnitInterface = {
       name: "Great inventions?",
       page: 100,
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [
         {
           tag: "Strategy",
@@ -87,7 +87,7 @@ export const U8_FG10: BookUnitInterface = {
       name: "Making a complaint",
       page: 102,
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [
         {
           tag: "Strategy",
@@ -112,7 +112,7 @@ export const U8_FG10: BookUnitInterface = {
       name: "A formal letter",
       page: 103,
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [
         {
           tag: "Strategy",
@@ -129,7 +129,7 @@ export const U8_FG10: BookUnitInterface = {
       name: "Virtual education",
       page: 104,
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [],
     },
   ],

@@ -8,8 +8,7 @@ export class Task<
   IStageGroupMetadataMapInterface extends StageGroupMetadataMapInterface,
   IStageMetadataMapInterface extends StageMetadataMapInterface<IStageGroupMetadataMapInterface>
 > {
-  id: number;
-  instructions: string;
+  code: string;
   stageGroups: TaskStageGroupInterface<IStageGroupMetadataMapInterface>[];
   stages: TaskStageInterface<
     IStageGroupMetadataMapInterface,
@@ -19,8 +18,7 @@ export class Task<
   audio?: string;
 
   constructor(task: {
-    id: number;
-    instructions: string;
+    code: string;
     stageGroups?: TaskStageGroupInterface<IStageGroupMetadataMapInterface>[];
     stages?: TaskStageInterface<
       IStageGroupMetadataMapInterface,
@@ -29,8 +27,7 @@ export class Task<
     field?: string;
     audio?: string;
   }) {
-    this.id = task.id;
-    this.instructions = task.instructions;
+    this.code = task.code;
     this.stageGroups = task.stageGroups ?? [];
     this.stages = task.stages ?? [];
     this.field = task.field;

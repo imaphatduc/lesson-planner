@@ -9,7 +9,7 @@ export const U2_FG10: BookUnitInterface = {
       page: 22,
       name: "Landscapes",
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [
         {
           name: "Landscape: features",
@@ -31,7 +31,7 @@ export const U2_FG10: BookUnitInterface = {
       page: 24,
       name: "Past continuous",
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [],
     },
     {
@@ -39,7 +39,7 @@ export const U2_FG10: BookUnitInterface = {
       page: 25,
       name: "Adrenaline junkies",
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [
         {
           tag: "Strategy",
@@ -56,7 +56,7 @@ export const U2_FG10: BookUnitInterface = {
       page: 26,
       name: "Contrast: past simple and past continuous",
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [
         {
           name: "*while* / *as* and *when*",
@@ -72,7 +72,7 @@ export const U2_FG10: BookUnitInterface = {
       page: 27,
       name: "Word building",
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [
         {
           name: "Related verbs and nouns",
@@ -88,7 +88,7 @@ export const U2_FG10: BookUnitInterface = {
       page: 28,
       name: "Lost at sea",
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [
         {
           tag: "Strategy",
@@ -105,7 +105,7 @@ export const U2_FG10: BookUnitInterface = {
       page: 30,
       name: "Photo description",
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [
         {
           tag: "Strategy",
@@ -130,7 +130,7 @@ export const U2_FG10: BookUnitInterface = {
       page: 31,
       name: "An invitation",
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [
         {
           tag: "Strategy",
@@ -151,7 +151,7 @@ export const U2_FG10: BookUnitInterface = {
       name: "Ann Davison",
       page: 32,
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [],
     },
   ],

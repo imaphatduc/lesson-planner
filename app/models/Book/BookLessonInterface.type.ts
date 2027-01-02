@@ -1,4 +1,5 @@
 import type { BookSectionInterface } from "./BookSectionInterface.type";
+import type { BookTaskInterface } from "./BookTaskInterface.type";
 
 export interface BookLessonInterface {
   code: string;
@@ -6,5 +7,5 @@ export interface BookLessonInterface {
   name: string;
   aim?: string;
   sections?: BookSectionInterface[];
-  numTasks: number;
+  tasks: BookTaskInterface[];
 }

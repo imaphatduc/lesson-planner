@@ -9,7 +9,7 @@ export const U5_FG10: BookUnitInterface = {
       name: "Jobs",
       page: 58,
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [
         {
           name: "Jobs (1)",
@@ -35,7 +35,7 @@ export const U5_FG10: BookUnitInterface = {
       name: "*will*, *be going to* and the first conditional",
       page: 60,
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [],
     },
     {
@@ -43,7 +43,7 @@ export const U5_FG10: BookUnitInterface = {
       name: "Changing jobs",
       page: 61,
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [
         {
           tag: "Strategy",
@@ -68,7 +68,7 @@ export const U5_FG10: BookUnitInterface = {
       name: "Defining and non-defining relative clauses",
       page: 62,
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [],
     },
     {
@@ -76,7 +76,7 @@ export const U5_FG10: BookUnitInterface = {
       name: "Prefixes",
       page: 63,
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [
         {
           name: "Single words vs hyphenated words",
@@ -92,7 +92,7 @@ export const U5_FG10: BookUnitInterface = {
       name: "Dream jobs",
       page: 64,
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [
         {
           tag: "Strategy",
@@ -109,7 +109,7 @@ export const U5_FG10: BookUnitInterface = {
       name: "Student holiday jobs",
       page: 66,
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [
         {
           tag: "Vocabulary",
@@ -134,7 +134,7 @@ export const U5_FG10: BookUnitInterface = {
       name: "An application letter",
       page: 67,
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [
         {
           tag: "Strategy",
@@ -147,7 +147,7 @@ export const U5_FG10: BookUnitInterface = {
       name: "Entrepreneurs",
       page: 56,
       aim: "",
-      numTasks: 1,
+      tasks: [],
       sections: [],
     },
   ],
